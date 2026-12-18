@@ -23,10 +23,13 @@ details .m{margin:0;padding:0 14px 6px;font-size:14px;color:var(--sub)}
 ol{list-style:none;margin:0;padding:0 14px 8px}label{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
 input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--coral)}li.d span{color:#7fa3a2;text-decoration:line-through}li.pick label{background:var(--pick);margin:0 -8px;padding:8px;border-radius:6px;border:0}li.cur label{box-shadow:inset 3px 0 0 var(--coral);padding-left:8px}
 .k{color:var(--coral);font-weight:700}#perm{padding:12px 14px;font-size:15px}#perm p{margin:4px 0}#perm .y{color:var(--coral);font-weight:700}#perm .x{color:var(--sub)}
-#ft{padding:10px 14px 20px;font-size:13.5px;color:var(--sub)}#ft p{margin:4px 0}
+#sr{min-height:0;padding:0 9px;font-size:12.5px;line-height:1.6;border-radius:10px}#sr[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#2b0c04}
+.en{font-weight:400;color:var(--sub);font-size:.86em}#srbox{background:#0a2a2f}#srbox summary{color:var(--coral)}#srv{padding:0 14px 10px;font-size:14.5px}#srv h4{margin:10px 0 2px;font-size:14px;color:var(--sub)}#srv p,#srv li{margin:3px 0}#srv ol,#srv ul{list-style:revert;padding-left:1.3em;margin:0}#srv .src{font-size:13px;color:var(--sub)}
+#dgbox{background:#0a2a2f;border-bottom:1px solid var(--line)}#dgbox summary{color:#9fe0d0}#dgbox summary small{font-weight:400}#dgv{padding:0 12px 10px}.dg{margin:0 0 8px}.dg svg{border-radius:8px}.dgsrc{margin:3px 0 0;font-size:12.5px;line-height:1.5;color:var(--sub)}.dgs{padding:2px 14px 8px}.dgs h4{margin:6px 0 4px;font-size:14px;color:var(--sub)}
+#allbox{border-top:1px solid var(--line)}#all{padding:4px 14px 12px;font-size:15px}#all h4{margin:10px 0 2px;font-size:14px;color:var(--sub)}#all p{margin:3px 0}#all .y{color:var(--coral);font-weight:700}#all .x{color:var(--sub)}#ft{padding:10px 14px 20px;font-size:13.5px;color:var(--sub)}#ft p{margin:4px 0}
 </style></head><body>
-<div id="top"><div id="tabs"></div><div id="prog"><span id="pt"></span><span id="ver"></span></div><div class="bar"><i id="pb"></i></div></div>
-<div id="now" aria-live="polite"></div><div id="nx"></div><div id="bosses"></div><div id="list"></div><div id="perm"></div>
+<div id="top"><div id="tabs"></div><div id="prog"><span id="pt"></span><button id="sr" aria-pressed="false" title="只留主線和永久獎勵，顯示目標等級、時間和英文名稱">速通模式</button><span id="ver"></span></div><div class="bar"><i id="pb"></i></div></div>
+<div id="now" aria-live="polite"></div><details id="dgbox" hidden><summary>路線示意圖<small id="dgs"></small></summary><div id="dgv"></div></details><div id="nx"></div><details id="srbox" hidden><summary id="srs"></summary><div id="srv"></div></details><div id="bosses"></div><div id="list"></div><div id="perm"></div><details id="allbox"><summary>六章永久獎勵總表<small id="allc"></small></summary><div id="all"></div></details>
 <div id="ft"><p>步驟和頭目資料整理自 PoE2 Wiki、PoE2DB 繁中站與多家攻略站，沒有逐步在遊戲內驗證。標英文的名稱是沒查到官方中文。頭目抗性多半只有單一來源。</p><p>資料日期 2026-12-14，遊戲版本 1.0。</p><button id="rs">清除這一章的打勾</button></div>
 <script>{
 const A={};
@@ -40,7 +43,7 @@ A[1]=[
 ['浮腫米勒','近戰。',['他每揮完一下會停頓，<b>往側邊走一步再打</b>。','低頭衝過來時往旁邊翻滾。']]]},
 {id:'clear',n:'2 皆伐',h:'第 2 站：皆伐 → 泥沼陋居，拿冰冷抗性 +10%',m:'等級 2–3。',s:[
 ['b1','進<b>皆伐</b>，點傳送點。順著地上的大爪痕走，會找到<b>泥沼陋居</b>的地洞，位置先記著。'],
-['b2','地圖上有個神祕營地，殺掉守衛開<b>被遺棄的箱子</b>（Abandoned Stash），拿 1 級技能寶石。'],
+['b2','地圖上有個神祕營地，殺掉守衛開<b>廢棄儲物箱</b>，拿 1 級技能寶石。'],
 ['b3','找到積雪的小山坡，打<b>腐敗獸群．貝伊拉</b>。'],
 ['b4','撿<b>凜冬狼的頭顱</b>，右鍵使用，冰冷抗性永久 +10%。','','貝伊拉：冰冷抗性 +10%'],
 ['b5','回到地洞進<b>泥沼陋居</b>，路像迷宮，走到最深的大洞穴打<b>吞噬獸</b>。'],
@@ -168,7 +171,7 @@ A[2]=[
 {id:'titan',n:'6 泰坦之谷',h:'第 6 站：泰坦之谷 → 泰坦石窟，拿護符欄位',m:'等級 21–22。兩個聖物要先到手。',s:[
 ['f1','沙漠地圖選<b>泰坦之谷</b>，點傳送點。'],
 ['f2','傳送點旁邊的泰坦雕像有<b>遺跡祭壇</b>，把兩個聖物放進去。'],
-['f3','護符欄位 +1，再選一個加成：<b>護符充能獲得 +30%</b>，或<b>護符持續時間 +30%</b>。之後可以隨時回來改。','p','古老誓約：護符欄位 +1'],
+['f3','護符欄位 +1，再選一個加成：<b>護符充能獲得 +30%</b>，或<b>護符持續時間 +30%</b>。之後可以隨時回來改。','p','遠古誓言：護符欄位 +1'],
 ['f4','地圖分成三條路，每條盡頭有一尊泰坦和<b>古代封印</b>，三個都點。點完旁邊會出現傳送門，直接回中間。'],
 ['f5','進<b>泰坦石窟</b>，點傳送點。石化泰坦脖子上插著一把大匕首，點它拿一顆低階符文。'],
 ['f6','找到藍色祭壇點下去，打<b>巨像．札爾瑪拉斯</b>，撿<b>火焰紅寶石</b>。'],
@@ -177,14 +180,14 @@ A[2]=[
 {id:'ascend',n:'7 絲克瑪試煉',h:'第 7 站：絲克瑪試煉，第一次昇華',m:'試煉等級 22。等你 25 級左右再來會輕鬆很多。',s:[
 ['g1','沙漠地圖選<b>絲克瑪試煉</b>，放入<b>芭芭拉的巨靈之幣</b>。'],
 ['g2','規則：被打會扣<b>榮譽</b>，扣完就失敗。所以寧可慢，不要硬拚。'],
-['g3','走到最後，打倒守關頭目 Rattlecage。'],
+['g3','走到最後，打倒守關頭目<b>大地粉碎者．魔籠</b>。'],
 ['g4','選你的<b>昇華職業</b>。之後想換，要再通關一次昇華試煉。','p'],
 ['g5','把拿到的昇華點數點掉。','','絲克瑪試煉：昇華點數']],b:[
-['Rattlecage','火焰＋落石。',['一直移動，不要被落石砸到。榮譽比輸出重要，打一下就走。']]]},
+['大地粉碎者．魔籠','火焰＋落石。',['一直移動，不要被落石砸到。榮譽比輸出重要，打一下就走。']]]},
 {id:'spire',n:'8 戴斯哈',h:'第 8 站：戴斯哈 → 戴斯哈尖塔，拿 2 點天賦和閃電抗性',m:'等級 28–30。等級跳很多，卡關先回前面多打幾隻。',s:[
 ['h1','沙漠地圖選<b>叛徒之路</b>，走到車頭<b>吹響號角</b>，沙塵暴散開。'],
 ['h2','跟<b>夏布林</b>對話，接「傳統的代價」，再選<b>戴斯哈</b>，點傳送點。'],
-['h3','一進來附近有一具名叫 The Unremembered 的屍體，點它拿<b>巧匠石</b>。'],
+['h3','一進來附近有一具名叫<b>忘卻</b>的屍體，點它拿<b>巧匠石</b>。'],
 ['h4','檢查每座高塔的<b>底層</b>，靠近地圖後段的那座有一具屍體，點它拿<b>遺書</b>。'],
 ['h5','看到兩隻稀有禿鷲就打，會掉<b>巨靈之幣</b>，收進倉庫。'],
 ['h6','進<b>悼念之路</b>，點傳送點。有一個被金幣圍住的花瓶，點它清怪，拿 8 級技能寶石。'],
@@ -272,13 +275,13 @@ A[3]=[
 ['g2','會移動的藍綠色光球會讓你看不見，<b>待在裡面太久會直接死</b>，馬上走開。'],
 ['g3','進<b>熔岩寶庫</b>，點傳送點。拉拉桿倒出熔金開路，走到底拉水閘拉桿，搭升降機下去。'],
 ['g4','打<b>冶煉師範．梅克圖</b>，撿<b>卡瑪薩之錘</b>。'],
-['g5','把錘子交給<b>奧斯瓦德</b>，解鎖<b>三合一工作台</b>（Forgemaster’s Bench），再領 1,000 金幣、技能寶石和巧匠石。每個聯盟只要做一次。'],
+['g5','把錘子交給<b>奧斯瓦德</b>，解鎖<b>三合一工作台</b>（<b>鑄匠台</b>），再領 1,000 金幣、技能寶石和巧匠石。每個聯盟只要做一次。'],
 ['g6','傳送回淹沒之城，找到<b>污垢頂峰</b>進去，點傳送點。'],
 ['g7','路上撿紅、綠、藍三種蘑菇，丟進<b>大鍋</b>，可以換有品質的藥劑。順路才做。'],
-['g8','打 <b>Queen of Filth</b>，撿<b>神殿大門神像</b>。'],
+['g8','打<b>污垢女王</b>，撿<b>神殿大門神像</b>。'],
 ['g9','回營地樓下找<b>艾瓦</b>，打開<b>科佩克神殿</b>的門。']],b:[
 ['冶煉師範．梅克圖','火焰。<b>不到 4 分鐘就要打完</b>，熔金流到底就失敗。',['專心輸出，不要繞場逃太久。','石筍發紅就會爆炸，離開它。','熔金倒下來時站到高台上。']],
-['Queen of Filth','混沌＋物理。',['地上的詛咒圈不要站。','橘色蘑菇會爆炸，<b>趁空檔先踩掉</b>，清出空地。','她舉高身體就是要砸，往側邊滾。']]]},
+['污垢女王','混沌＋物理。',['地上的詛咒圈不要站。','橘色蘑菇會爆炸，<b>趁空檔先踩掉</b>，清出空地。','她舉高身體就是要砸，往側邊滾。']]]},
 {id:'kopec',n:'8 科佩克神殿',h:'第 8 站：科佩克神殿 → 回到過去',m:'等級 42。火焰抗性補滿。',s:[
 ['h1','中間有一顆假太陽，<b>照到光會一直扣血</b>，沿著牆的陰影走。'],
 ['h2','在角落找樓梯往上，連上兩次。第二層的出口在地板裂開的那一側。'],
@@ -326,9 +329,9 @@ A[4]=[
 ['a10','看一下裝備：前兩站的頭目多半是物理加冰冷傷害，優先補冰冷抗性，護符帶<b>解凍護符</b>。']],b:[]},
 {id:'kedge',n:'1 凱吉灣',h:'第 1 站：凱吉灣 → 旅程之末',m:'怪物等級 46–47。拿 2 點武器套裝天賦點、13 級技能寶石、第一張地圖碎片。',s:[
 ['b1','找瑪寇魯開船到<b>凱吉灣</b>，點傳送點。'],
-['b2','沿海岸線一直往前，這張圖是直線，沒有岔路。途中找走私者藏東西的地方（Smuggler’s Stash），開<b>亡者之箱</b>，拿<b>破碎的地圖碎片</b>。旁邊的洞穴有一堆金幣，順手撿。'],
+['b2','沿海岸線一直往前，這張圖是直線，沒有岔路。途中找<b>走私者的藏身處</b>，開<b>亡者之箱</b>，拿<b>破碎的地圖碎片</b>。旁邊的洞穴有一堆金幣，順手撿。'],
 ['b3','經過擱淺的<b>破船</b>時開稀有寶箱，攻略站說有低階工匠石。靠近寶箱會跳出一群鳥，先清鳥再開。'],
-['b4','外側小半島的小競技場（Tidal Cay）<b>跳過</b>，沒有特別掉落。走到底進<b>旅程之末</b>，點傳送點。'],
+['b4','外側小半島的小競技場<b>潮汐礁島</b><b>跳過</b>，沒有特別掉落。走到底進<b>旅程之末</b>，點傳送點。'],
 ['b5','往前找到被圖騰困住的<b>芙雷雅．哈特林</b>。召喚<b>圖貞</b>，跟他對話。'],
 ['b6','繼續沿著海岸和船骸走。中段有一艘船，船上放著稀有寶箱，<span class="k">不要開</span>：開了 12 秒後整艘船爆炸，人在船上會直接死。'],
 ['b7','走到大船甲板上的「船長之椅」，打<b>哈特林統帥</b>。打完撿<b>維里西姆錠</b>。'],
@@ -339,7 +342,7 @@ A[4]=[
 ['b12','<b>右鍵使用纏繞迷霧之書</b>，拿到 2 點武器套裝天賦點。','','暗黑迷霧：武器套裝天賦點 +2']],b:[
 ['哈特林統帥','物理＋冰冷。單一來源說他冰冷抗性 90%，冰系別用主技能硬磨。',['舉起錨時往他側面或背後翻滾，砸地的震波只往正前方走。','放出潮水會擊退並累積冰凍，往旁邊跑，不要往後退。','中途轉輪盤，看顏色：<b>綠</b>＝天上掉巨錨，離開落點；<b>青</b>＝追蹤靈魂，持續移動；<b>紫</b>＝召小怪，先清；<b>紅</b>＝外圈大砲往中間打，找縫隙躲。']],
 ['恐懼造物．歐姆弗畢亞','近戰揮擊、砸地、吐出投射物。',['不要貼身站著輸出，砸地前拉開。','吐投射物時往側邊移動。']]]},
-{id:'whaka',n:'2 瓦卡帕努',h:'第 2 站：瓦卡帕努島 → 吟謠洞窟 → 交鯊魚鰭',m:'怪物等級約 47–48。拿第一塊武器部件、防禦永久加成、稀有項鍊、藏身處。',s:[
+{id:'whaka',n:'2 瓦卡帕努',h:'第 2 站：瓦卡帕努島 → 吟謠洞窟 → 交鯊魚鰭',m:'怪物等級 46–47。拿第一塊武器部件、防禦永久加成、稀有項鍊、藏身處。',s:[
 ['c1','開船到<b>瓦卡帕努島</b>，點傳送點。重點都在<b>地圖外緣</b>，所以沿著海岸繞一圈。'],
 ['c2','找到石化的海盜，點他拿<b>磨損的地圖碎片</b>。'],
 ['c3','找海岸邊滿是貝殼和骨頭的<b>蟹殼洞穴</b>，殺稀有螃蟹，拿 4 級未切割的輔助寶石。'],
@@ -355,21 +358,21 @@ A[4]=[
 ['c13','<b>凱馬拿的獎勵，選一個，之後不能改：</b><br>岡姆的教誨：護甲、閃避、能量護盾提高 30%。<br>萊基亞塔的教誨：15% 護甲也套用到元素傷害；偏斜值等於閃避值的 12%；能量護盾提早 12% 開始回充。<br>選完<b>右鍵使用</b>。','p','部落藥術：岡姆或萊基亞塔的教誨']],b:[
 ['大白鯊','物理。會潛進地裡再從你腳下冒出。',['牠一鑽地就開始跑，不要停在原地。','場上的食人魚水池和水龍捲都要繞開。']],
 ['死亡之謠．黛莫拉','物理＋冰冷，帶解凍護符。',['間歇泉會追著你冒，往同一個方向繞圈。','她潛入水中不能打時，會逆時針掃出光。光照到四個斜角的水鏡，鏡中會出現她的臉：<b>轉身背對有臉的鏡子</b>，不然會一層層石化到不能動。','這段會一直出小海妖，邊背對鏡子邊清。']]]},
-{id:'kin',n:'3 金氏島',h:'第 3 站：金氏島 → 火山迷窟，救出馬提奇',m:'怪物等級約 48–49。拿高階符文、戒指，並解鎖悉妮蔻拉之眼。',s:[
+{id:'kin',n:'3 金氏島',h:'第 3 站：金氏島 → 火山迷窟，救出馬提奇',m:'怪物等級 46–47。拿高階符文、戒指，並解鎖悉妮蔻拉之眼。',s:[
 ['d1','開船到<b>金氏島</b>，點傳送點。地圖中間有一塊很大的硫磺岩，先點它：移動速度 +10%、全元素抗性 +15%、附加 30% 額外閃電傷害。效果快沒了就回來再點。'],
 ['d2','到海岸邊的破船旁，搜被剝皮的水手，拿<b>撕碎的地圖碎片</b>。'],
 ['d3','找<b>獸欄</b>，打被關著的稀有巨獸，拿 4 級輔助寶石和 12 級技能寶石。另一個只關著一群普通野獸的獸欄<b>跳過</b>，沒有特別獎勵。'],
 ['d4','到<b>厄命礦坑</b>（舊礦場），開化石寶箱，拿<b>低階工匠石</b>和金幣。'],
 ['d5','到木架圍起來的「原始競技場」，打<b>眼盲巨獸</b>，撿<b>高階空白符文</b>。'],
 ['d6','進<b>火山迷窟</b>，點傳送點。找岩漿湖中間的<b>火山之巢</b>，裡面有兩隻稀有魔像。'],
-['d7','<b>最後殺誰，決定掉哪種戒指：</b><br>最後殺 Magmanore（火）：稀有<b>紅玉戒指</b>，火焰抗性 20–30%。<br>最後殺 Sulphirox（電）：稀有<b>黃玉戒指</b>，閃電抗性 20–30%。<br>先把兩隻都打到殘血，再決定順序。','p'],
+['d7','<b>最後殺誰，決定掉哪種戒指：</b><br>最後殺熔岩．麥格瑪諾爾（火）：稀有<b>紅玉戒指</b>，火焰抗性 20–30%。<br>最後殺魔痕．索斐洛克斯（電）：稀有<b>黃玉戒指</b>，閃電抗性 20–30%。<br>先把兩隻都打到殘血，再決定順序。','p'],
 ['d8','走到洞窟最深處的<b>王座廳</b>，打<b>金氏領主．克魯托克</b>。'],
 ['d9','<span class="k">不要急著回城。</span>點頭目房旁的<b>籠子</b>，放出<b>馬提奇</b>並對話。'],
 ['d10','回鎮找<b>丹尼格</b>交第三張地圖碎片，再交高階空白符文換一顆高階符文。這是六選一，我幫你定：<b>高階肉體符文</b>，鑲在護甲上生命 +75。'],
 ['d11','看誰頭上有領獎標記。如果拿到<b>硫酸藥劑</b>，右鍵喝掉。']],b:[
 ['眼盲巨獸','物理，部分轉閃電。單一來源說閃電抗性 90%。',['牠看不見，會亂揮亂衝，不太追你。從側面打，別站在牠面前。','半血以後速度變快，留著翻滾。']],
 ['金氏領主．克魯托克','物理＋閃電。單一來源說閃電抗性 45%。',['判定在他腳下，可以從<b>兩腿之間翻滾</b>過去。','連續砸地三下不能格擋，翻到背後。','吐硫磺會留下持續傷害的水池，把他帶離水池再打。','丟出的屍體落地會爆炸，離開落點。']]]},
-{id:'shrike',n:'4 伯勞鳥',h:'第 4 站：伯勞鳥之島',m:'怪物等級約 49。拿第二塊武器部件、最後一張地圖碎片、精魂寶石。',s:[
+{id:'shrike',n:'4 伯勞鳥',h:'第 4 站：伯勞鳥之島',m:'怪物等級 46。拿第二塊武器部件、最後一張地圖碎片、精魂寶石。',s:[
 ['e1','開船到<b>伯勞鳥之島</b>，點傳送點。整張圖幾乎是一直線，沿懸崖往前走。'],
 ['e2','路邊有一具被樹枝刺穿的卡魯伊屍體，點他會掉一把稀有錘子。'],
 ['e3','找<b>屍骸巢穴</b>，點上面的屍體拿<b>襤褸的地圖碎片</b>。<span class="k">四張到齊，別漏這張。</span>'],
@@ -377,9 +380,9 @@ A[4]=[
 ['e5','點<b>武器部件</b>，召喚<b>黑衣幽魂</b>取走。這是第 2 塊。'],
 ['e6','回鎮找<b>丹尼格</b>交第四張地圖碎片，再找<b>瑪寇魯</b>對話，解鎖<b>掠奪者之角</b>。先不要去，第 7 站才去。']],b:[
 ['天之禍殃','物理，會流血。單一來源說冰冷抗性 45%、火焰抗性 -15%，火系好打。',['不要站在牠正前方，啄擊、橫掃、噴吐都往前。','頭砸地後會留下一大灘持續傷害，立刻離開。','拍翅大吼會叫鳥群砸你，一直往同方向跑就不會中。','大約 75% 血會召一隻狗形小怪，殺了會再出一隻，先殺掉，再輸出。']]]},
-{id:'prison',n:'5 廢棄監獄',h:'第 5 站：廢棄監獄 → 單獨禁閉室',m:'怪物等級約 50–51。拿藥劑永久加成，以及最後一塊武器部件。',s:[
+{id:'prison',n:'5 廢棄監獄',h:'第 5 站：廢棄監獄 → 單獨禁閉室',m:'怪物等級 46–47。拿藥劑永久加成，以及最後一塊武器部件。',s:[
 ['f1','開船到<b>廢棄監獄</b>，點傳送點。這裡像迷宮，門鎖著就找附近的<b>拉桿</b>。'],
-['f2','看到脊刺死靈法師（Spined Necromancer）就殺，他們會掉<b>教堂鑰匙</b>。'],
+['f2','看到<b>刺脊死靈法師</b>就殺，他們會掉<b>教堂鑰匙</b>。'],
 ['f3','用鑰匙開教堂門，先殺裡面的稀有死靈法師，再點<b>正義女神</b>雕像。'],
 ['f4','<b>正義女神的加成，選一個：</b><br>藥劑的生命恢復提高 30%。<br>藥劑的魔力恢復提高 30%。<br>這個以後可以回來改。','p','正義女神：藥劑恢復 +30%'],
 ['f5','<b>被遺忘的囚籠</b>的拉桿<b>不要拉</b>，只會放出一堆小怪，沒獎勵。路過<b>裝備庫</b>就開武器箱，沒路過不用找。'],
@@ -391,12 +394,12 @@ A[4]=[
 ['囚犯','物理＋冰冷。單一來源說冰冷抗性 90%。',['他在 <b>50%、25%、10%</b> 血量時會無敵並回血。馬上跑到場邊的<b>弩砲</b>點下去射他，越慢他回越多。','所以打到接近這三個血量時，先站到弩砲附近。射滿三次就結束。','擴散的冰環會讓你冰緩並中腐化之血，找縫穿過去。','地上出現紅圈時立刻出圈，你在圈裡他會吸血。','三連砸往他背後翻。']]]},
 {id:'varric',n:'6 瓦雷克戰役',h:'第 6 站：瓦雷克的三場任務',m:'只有征服者聯盟角色要做，永久聯盟整站打勾跳過。四場戰役都是 47 級，你現在等級夠了。',s:[
 ['g1','回鎮找<b>瓦雷克</b>，先用金幣僱滿士兵。之前在各島救到的士兵也在他這裡付錢收編。戰役畫面會寫最低兵力，只有<b>派上場</b>的兵才算。'],
-['g2','「號召起義」：打<b>迷失者儀式場</b>，敵將 Tek Bor Gug。<b>撿他掉的鑰匙</b>，開寶庫，再回報。'],
-['g3','「族裔進軍」：打<b>金氏獸園</b>，敵將 Gilgakire。撿鑰匙，開寶庫，再回報。'],
-['g4','「戰爭之道」：先守<b>受襲部落</b>（守完開獎勵箱），再打<b>劫掠者村莊</b>的 Kaho，撿鑰匙，開寶庫。'],
+['g2','「號召起義」：打<b>迷失者儀式場</b>，敵將<b>骨術師．泰克．博．古格</b>。<b>撿他掉的鑰匙</b>，開寶庫，再回報。'],
+['g3','「族裔進軍」：打<b>金氏獸園</b>，敵將<b>沙地潛獵者．吉爾加基爾</b>。撿鑰匙，開寶庫，再回報。'],
+['g4','「戰爭之道」：先守<b>受襲部落</b>（守完開獎勵箱），再打<b>劫掠者村莊</b>的<b>墮落酋長．卡荷</b>，撿鑰匙，開寶庫。'],
 ['g5','如果第 5 站沒做到「囚牢中的鮮血」，現在傳送回單獨禁閉室再找一次。']],b:[
 ['戰役通用打法','每場都一樣的節奏。',['能派的兵全派上去，再一起往前推，不要自己先衝。','你自己優先切後排的遠程和施法者。','敵將倒下後<b>先撿鑰匙</b>。鑰匙是他掉在地上的，沒撿就死掉會不見。','死掉的士兵不會回來，打下一場前先補兵。']]]},
-{id:'eye',n:'7 祖靈試煉',h:'第 7 站：悉妮蔻拉之眼 → 亡者之殿 → 祖靈的試煉，再去掠奪者之角',m:'怪物等級約 51–53。這站永久獎勵最多，不要趕。',s:[
+{id:'eye',n:'7 祖靈試煉',h:'第 7 站：悉妮蔻拉之眼 → 亡者之殿 → 祖靈的試煉，再去掠奪者之角',m:'怪物等級 46–53：悉妮蔻拉之眼 46、亡者之殿 47、祖靈的試煉 51、掠奪者之角 53。這站永久獎勵最多，不要趕。',s:[
 ['h1','開船到<b>悉妮蔻拉之眼</b>，點傳送點。順著通道走到封住的路口，找<b>馬提奇</b>對話，再看<b>傳承之井</b>。'],
 ['h2','依路線完成三場實力考驗：<b>岡姆</b> → <b>瑪塔</b> → <b>萊基亞塔</b>。每場三波怪，最後一波有稀有怪。站到場地邊緣打，避免被圍。'],
 ['h3','在瑪塔和萊基亞塔的考驗之間，找一道<b>瀑布</b>，後面藏著寶箱，有 12 級未切割的精魂寶石。'],
@@ -409,8 +412,8 @@ A[4]=[
 ['h10','繼續往裡走，進傳送門到<b>祖靈的試煉</b>。找<b>娜瓦莉</b>對話並交出銀幣，看完悉妮蔻拉的預言，再跟她領<b>悉妮蔻拉的刺青</b>。'],
 ['h11','<b>右鍵使用悉妮蔻拉的刺青</b>，拿到 2 點武器套裝天賦點。','','祖靈的試煉：武器套裝天賦點 +2'],
 ['h12','回鎮整理背包、補滿藥劑，找瑪寇魯開船到<b>掠奪者之角</b>（53 級）。召喚<b>丹尼格</b>對話。'],
-['h13','擺 18 顆炸藥，從起爆器一路連到怪物和寶箱標記。<span class="k">這場只有一次機會，死掉整場消失</span>，所以少炸幾個增加怪物傷害的遺跡，慢慢打。第一顆炸藥一定會打開<b>廢棄哨站</b>的入口，就算失敗也進得去。'],
-['h14','進<b>廢棄哨站</b>清怪，走到液態維里西姆旁，召喚<b>法羅</b>看完對話。'],
+['h13','擺 18 顆炸藥，從起爆器一路連到怪物和寶箱標記。<span class="k">這場只有一次機會，死掉整場消失</span>，所以少炸幾個增加怪物傷害的遺跡，慢慢打。第一顆炸藥一定會打開<b>荒廢哨站</b>的入口，就算失敗也進得去。'],
+['h14','進<b>荒廢哨站</b>清怪，走到液態維里西姆旁，召喚<b>法羅</b>看完對話。'],
 ['h15','回鎮找<b>法羅</b>領維里西姆，到<b>維里西姆鐵砧</b>重鑄一件護甲，再跟法羅對話，「符文探求者」完成，符文鍛造解鎖。']],b:[
 ['白之亞瑪','物理＋混沌。混沌抗性太低會很痛，先補。',['場上有柱子，能擋掉部分攻擊，他放投射物時躲到柱子後。','柱子上出現分身時，逐根跑過去把分身解除。','時間停止時找<b>會產生安全區的那個分身</b>，站進去。','大砸地往旁邊翻，毒雲不要站。','有玩家回報他偶爾會隱形又打不到。遇到就回檢查點重打。']]]},
 {id:'arastas',n:'8 阿拉塔斯',h:'第 8 站：阿拉塔斯 → 挖掘',m:'怪物等級 52。主線重新開始。出發前確認鯊魚鰭已經交掉。',s:[
@@ -428,7 +431,7 @@ A[4]=[
 {id:'heart',n:'9 部族之心',h:'第 9 站：尼加卡努 → 部族之心，打最終頭目',m:'怪物等級 53。全部村民都發狂了。',s:[
 ['j1','在鎮上找<b>羅德里</b>（代替瑪寇魯開船），去<b>尼加卡努</b>。'],
 ['j2','一開始就會遇到稀有怪<b>瘋狂屠宰者</b>，打掉他，撿 13 級未切割的<b>精魂寶石</b>。'],
-['j3','<b>可以跳過：</b>藥草圈（Medicine Circle）在村子<b>中間</b>，沿外圍走會錯過。這張圖有幾種隨機版型，位置不固定。殺掉守在那裡的稀有怪，跟<b>凱馬拿</b>對話拿藥膏增益。<br>鯊魚鰭還沒交，就在這裡交給她。錯過的話，打完塔瓦凱再到金司馬區碼頭的船上找她。'],
+['j3','<b>可以跳過：</b><b>醫藥之環</b>在村子<b>中間</b>，沿外圍走會錯過。這張圖有幾種隨機版型，位置不固定。殺掉守在那裡的稀有怪，跟<b>凱馬拿</b>對話拿藥膏增益。<br>鯊魚鰭還沒交，就在這裡交給她。錯過的話，打完塔瓦凱再到金司馬區碼頭的船上找她。'],
 ['j4','路上的深淵裂縫可以打，但通往地下的「無盡深淵」<b>不用進去</b>。沿著地圖<b>最外圍</b>走最順，穿過柵欄和外圍村牆，找到<b>部族之心</b>入口。'],
 ['j5','進部族之心，點傳送點。穿過叢林，途中的<b>聚會所</b>有好幾個稀有和魔法寶箱，全部打開。'],
 ['j6','進頭目房前：補滿藥劑、檢查元素抗性，用檢查點旁的位置當起點。'],
@@ -449,7 +452,7 @@ A[5]=[
 {id:'harbour',n:'1 奧瑞亞港口',h:'第 1 站：奧瑞亞港口',m:'等級 54。上岸一路打到藏匿處。',s:[
 ['a1','上岸先點<b>傳送點</b>，跟<b>黑衣幽魂</b>對話。'],
 ['a2','往前走到牆邊的絞刑架，<b>救下被吊著的男人</b>，跟<b>瑟卓斯</b>對話。'],
-['a3','途中會遇到稀有怪海軍上將，殺掉撿<b>船長鑰匙</b>，回頭開「晴空瑪莉琳號」上的鎖住寶箱。沒遇到就算了，不用繞路找。'],
+['a3','港口停著<b>兩艘空船</b>，<b>瑪莉琳號</b>和另一艘，船上各有一把鑰匙和一個<b>上鎖的箱子</b>。順路就上去開，兩艘都可以拿。不用繞路找。'],
 ['a4','走到底打<b>監守中士．奧迪格</b>。'],
 ['a5','進<b>藏匿處</b>，這是第五章的城鎮，點傳送點。']],b:[
 ['監守中士．奧迪格','物理＋火焰。',['舉盾衝過來時<b>往側邊</b>翻滾，身後會留火路，不要踩。','盾牌噴火只往前，繞到他側面。','放出火牆時從牆的兩端繞過去，不要硬穿。','身上出現光盾時打斷他，來不及就拉遠，他接著會砸地。']]]},
@@ -497,18 +500,18 @@ A[5]=[
 ['e6','<span class="k">撿地上的專精之書</span>，同時會拿到 5 個盜賊之印。'],
 ['e7','<b>右鍵使用專精之書</b>，拿到 2 點武器套裝天賦點。','','快樂與痛苦：武器套裝天賦點 +2']],b:[
 ['墮落邪豬．歐爾曼多','火焰為主，他自己火抗也高。',['煙霧會遮住他和分身，<b>先跑出煙再找本體</b>。','聚光燈照到的地方會被打，離開光圈。','地上的火點會連成漩渦，往沒有火的外側走。','放出碎石圈後整場會爆炸，找圈內的空地站。']]]},
-{id:'estate',n:'6 聖堂莊園',h:'第 6 站：高階聖堂莊園 → 地窖迴廊',m:'等級 58。找齊四個胸像。',s:[
+{id:'estate',n:'6 聖堂莊園',h:'第 6 站：高階聖堂莊園 → 地窖迴廊',m:'等級 58。找齊四個半身像。',s:[
 ['f1','傳送回<b>墮落莊園</b>，走到深處的大門，召喚<b>瑟卓斯</b>和艾爾維尼對話。'],
 ['f2','進<b>高階聖堂莊園</b>，點傳送點，跟<b>艾爾維尼</b>對話。'],
-['f3','搜各個房間，收集<b>四個胸像</b>：Voll、Maxarius、Gallio、Speratus。一間一間開，別漏小房間。'],
-['f4','如果 Maxarius 的胸像撿不起來，是已知的問題：離開這張圖再進來，就能撿。'],
-['f5','到<b>餐廳</b>，把四個胸像放上台座。放完第四個頭目就會出來，<b>先補滿藥劑再放</b>。'],
+['f3','搜各個房間，收集<b>四個半身像</b>：福爾、瑪薩里歐斯、加利奧、瑟普拉圖斯。一間一間開，別漏小房間。'],
+['f4','如果瑪薩里歐斯的半身像撿不起來，是已知的問題：離開這張圖再進來，就能撿。'],
+['f5','到<b>餐廳</b>，把四個半身像放上底座。放完第四個頭目就會出來，<b>先補滿藥劑再放</b>。'],
 ['f6','打<b>受折磨的野獸．席洛</b>。打完地板會塌，直接掉進<b>地窖迴廊</b>。'],
 ['f7','在地窖迴廊點傳送點，找<b>九之搖籃</b>的出口。監獄裡羅非的「食鼠者」<b>跳過</b>，查不到有獎勵。']],b:[
 ['受折磨的野獸．席洛','大多是物理。',['戰吼之後傷害變高，那段時間只躲不打。','旋轉刀刃會往你這邊推進，橫向跑。','縮起身體是全身射出寶石刺，馬上拉遠。','寶石雨看地上的標記走位。']]]},
 {id:'cradle',n:'7 九之搖籃',h:'第 7 站：九之搖籃 → 附身大殿',m:'等級 59。兩個主線頭目。',s:[
 ['g1','進<b>九之搖籃</b>，召喚<b>瑟卓斯</b>，點傳送點。'],
-['g2','路上的寶箱有一本<b>Twilight Doctrine</b>，右鍵使用可以拿經驗值。'],
+['g2','路上的寶箱有一本<b>黎明教義</b>，右鍵使用可以拿經驗值。'],
 ['g3','看完儀式，找到石棺附近的小孩<b>埃西</b>對話。'],
 ['g4','打<b>九之守護者．保利厄斯</b>。'],
 ['g5','點<b>古老石棺</b>，跟<b>善</b>和<b>黑衣幽魂</b>對話。'],
@@ -528,7 +531,7 @@ A[5]=[
 ['i2','打<b>救世者之槌．馬格努斯</b>。'],
 ['i3','上鐘塔<b>拉下拉桿</b>，打開海門。'],
 ['i4','進<b>救贖者廣場</b>，點傳送點，跟在場的人對話。'],
-['i5','先過兩個小頭目（Tiberius 和 Augustus）。補滿藥劑。'],
+['i5','先過兩個小頭目（狂信殉道者．提比留、虔誠之手．奧古斯都）。補滿藥劑。'],
 ['i6','檢查抗性：<b>閃電優先，再來火焰</b>。不夠就回城換裝。'],
 ['i7','打<b>救世者．魯默里厄斯</b>，一共兩個階段。'],
 ['i8','跟<b>黑衣幽魂</b>對話，往巨獸的方向走，進入第六章。']],b:[
@@ -555,13 +558,13 @@ A[6]=[
 ['奇才．多里亞尼','閃電＋火焰，他自己這兩種抗性也高。',['先殺他叫出來的小怪。','紅色水晶柱之間<b>通電時不要站在連線上</b>。','丟出的水晶會先緩速再爆炸，落地就離開。','胸口爆炸分兩段：一圈近、一圈遠，看清楚再換位置，不能格擋。','上勾拳不能格擋，他蓄力時不要貼身。']]]},
 {id:'tavakai',n:'3 塔瓦凱',h:'第 3 站：塔瓦凱之夢',m:'等級 61 左右。幾乎全是物理傷害，護甲和生命優先。',s:[
 ['c1','從腐化疆域進<b>塔瓦凱之夢</b>，點傳送點。'],
-['c2','找到<b>黑衣幽魂</b>對話，沿著雪地木棧道走到頭目場。'],
+['c2','找到<b>黑衣幽魂</b>對話，沿著雪地木棧道走到頭目場。地圖上標著<b>翠玉傳承</b>的地方是興趣點，順路可以看一下。'],
 ['c3','打<b>尼加庫拉馬寇伊．塔瓦凱</b>。'],
 ['c4','點開繭，跟塔瓦凱對話，回<b>腐化疆域</b>。']],b:[
 ['尼加庫拉馬寇伊．塔瓦凱','物理為主，噴火那招是火焰。',['他大喊之後一定會砸地，<b>聽到喊聲就準備翻滾</b>。','地上留下的玉石會爆炸，離開它。','跳躍會落地兩次，第二次落地後再靠近。','躲在掩體後面反而會被專門砸，保持在空地。','不要被逼到場地邊緣。']]]},
 {id:'asala',n:'4 阿薩拉',h:'第 4 站：阿薩拉之夢',m:'等級 61 左右。三個夢裡最長，先補冰冷抗性，帶解凍護符。',s:[
 ['d1','從腐化疆域進<b>阿薩拉之夢</b>，點傳送點。'],
-['d2','找到<b>黑衣幽魂</b>對話。這裡的稀有怪很痛，一次拉一隻。'],
+['d2','找到<b>黑衣幽魂</b>對話。這裡的稀有怪很痛，一次拉一隻。途中遇到<b>水之女祭司．卡拉迪</b>，可以跟她拿一件物品。'],
 ['d3','打<b>無盡之泉絲克瑪．阿薩拉</b>。'],
 ['d4','點開繭，跟阿薩拉對話，回<b>腐化疆域</b>。']],b:[
 ['無盡之泉絲克瑪．阿薩拉','幾乎全是冰冷。',['<b>冰牆會爆炸</b>，接著下箭雨。看到冰牆就遠離。','冰刺呈扇形噴出，固定往同一個方向繞圈，讓它落在你身後。','箭雨那一砸不能格擋，用翻滾。','全武器連擊最後會接一發狙擊箭，先別急著打。']]]},
@@ -590,30 +593,615 @@ A[6]=[
 ['g4','跟多里亞尼拿第一顆<b>換界石</b>。'],
 ['g5','抗性補回 75%，放進<b>地圖裝置</b>，開第一張地圖。劇情結束。']],b:[]}];
 
-const VER='3',K='poe2-guide-zh-v2',$=i=>document.getElementById(i);
+// 速通模式（2026-12-19）。一般模式完全不讀這個檔。
+// SR[章]：lv 章末目標等級、t 練熟後的目標時間、t1 第一次照著跑大約多久、route 主線必經區域（照順序）、
+//   tells 找路訣竅、trial 昇華試煉什麼時候做、bossSkip 可跳過的頭目、
+//   skip 速通時藏起來的步驟（'站id' = 整站、'站id/步驟id' = 一步；永久獎勵的步驟不能藏，check_guide.js 會擋）、
+//   alt 速通時換掉的步驟文字（同一步裡混了必做和支線時，只留必做的部分）。
+// 找路訣竅標「攻略站說法」的是外部攻略寫的、我們沒有實測，其他取自本攻略的步驟。
+// EN：繁中名 → 國際服英文名（區域、頭目、少數地點），取自客戶端字典 poe2-zhtw/畫面翻譯字典.tsv；check_guide.js 有字典時會逐筆比對。
+var SR={
+1:{lv:'13–14',t:'35 分鐘',t1:'約 1 小時',
+route:['河岸','皆伐營地','皆伐','葛瑞爾林','赤谷','纏縛陰林','不朽帝國之墓','獵場','弗雷索恩','奧格姆農地','奧格姆村','宅第壁壘','奧格姆宅第'],
+tells:['葛瑞爾林：赤谷的入口在傳送點的對面。','赤谷：三座鐵鏽方尖碑順序不限，第三座會叫出鐵鏽之王。','弗雷索恩：黑色光柱指著還沒做的小神壇（攻略站說法）。','奧格姆農地：烏娜的小屋在傳送點往南偏東、靠近地圖中間。','奧格姆宅第：燭光的祭壇在一樓；樓層是之字形，一樓頭目房在左邊，二樓就往右邊找（攻略站說法）。'],
+trial:'這一章沒有昇華試煉。',
+bossSkip:'吞噬獸（泥沼陋居）、荊棘懼怪、腐敗的德魯伊．厄維格。',
+skip:['clear/b2','clear/b5','clear/b6','tree/c2','tree/c3','tomb/d3','tomb/d4','tomb/d6','village/f3','village/f7','village/f8','end1/h2','end1/h3'],
+alt:{'village/f4':'進<b>奧格姆村</b>，點傳送點。倫利的工作坊（鍛造工具）跳過。','village/f11':'進<b>宅第壁壘</b>，點傳送點。先不用回營地領寶石。','manor/g1':'傳送到<b>宅第壁壘</b>，往前進<b>奧格姆宅第</b>。絞刑架跳過。'}},
+2:{lv:'28–29',t:'45 分鐘',t1:'約 1.5 小時',
+route:['瓦斯提里郊區','阿杜拉車隊','莫頓挖石場','莫頓礦坑','叛徒之路','哈拉妮關口','凱斯城','失落之城','掩埋神殿','乳齒象惡地','骨坑','泰坦之谷','泰坦石窟','絲克瑪試煉','戴斯哈','悼念之路','戴斯哈尖塔','無畏隊'],
+tells:['叛徒之路：找六座雕像圍成的半圓樓梯，從那裡開始跟著牆上的紙符走。','凱斯城：卡巴拉在地圖角落的沙坑；蛇人看到就殺，聖物這張或失落之城掉都可以。','泰坦之谷：遺跡祭壇就在傳送點旁的泰坦雕像；三個古代封印在三條路的盡頭，點完用旁邊的傳送門回中間。','戴斯哈：遺書在靠近地圖後段那座高塔的底層，每座塔只看底層。','無畏隊：怪會成群衝過來，退到窄的地方再打。'],
+trial:'第一次昇華（絲克瑪試煉，試煉等級 22）：叛徒之路的芭芭拉一定要撿巨靈之幣。建議 24–26 級、拿到護符欄位後（泰坦石窟之後、去戴斯哈之前）從沙漠地圖直接進去。失敗要另找一枚巨靈之幣，所以寧可多 1–2 級再進。',
+bossSkip:'凱斯的第九寶藏（失落之城的黃金墓穴）。',
+skip:['keth/d7','bone/e2','bone/e3','spire/h3','spire/h5','end2/j2','end2/j3'],
+alt:{'outskirt/a2':'沿懸崖找鬣狗人。','mine/b1':'沙漠地圖選<b>莫頓挖石場</b>，過橋往前找礦坑入口。','mine/b2':'進<b>莫頓礦坑</b>，點傳送點。','keth/d5':'進<b>失落之城</b>，點傳送點。黃金墓穴（凱斯的第九寶藏）跳過。','titan/f5':'進<b>泰坦石窟</b>，點傳送點。','spire/h6':'進<b>悼念之路</b>，點傳送點，直接往<b>戴斯哈尖塔</b>走。'}},
+3:{lv:'約 41',t:'50 分鐘',t1:'約 1.5 小時',
+route:['風沙沼澤','高地神塔營地','叢林遺跡','劇毒墓穴','感染荒地','龍蜥濕地','吉卡尼的機械迷城','吉卡尼的聖域','瑪特蘭水道','阿札克泥沼','混沌神殿','淹沒之城','污垢頂峰','科佩克神殿','奧札爾','阿戈拉','漆黑密室'],
+tells:['叢林遺跡：劇毒墓穴的入口靠近地圖中間、離傳送點不遠。','機械迷城：小型靈魂核心離開地圖就消失，中途不要換圖；核心掉落時有聲音，開著拾取音效比較好找（攻略站說法）。','聖域：兩台發電機在地圖最遠的兩個角落。','瑪特蘭水道：壓力板每塊都踩，水退了路才通。','科佩克神殿：沿牆的陰影走，樓梯在角落，第二層的出口在地板裂開的那一側。','奧札爾：出口多半在右邊（攻略站說法，約一成在左邊）。'],
+trial:'第二次昇華（混沌試煉，門票等級 40）：龍蜥濕地打欽路錫安撿最後通牒雕刻，日記會標出混沌神殿。阿札克泥沼拿完精魂（約 41 級）後，從龍蜥濕地的傳送點順路去，做完再走淹沒之城。失敗的話奧札爾的混沌雕像還有一張門票（速通模式把那步藏起來了，失敗時切回一般模式看）。',
+bossSkip:'根淤、惡言的納瑞格（沒遇到不用找）、熔岩寶庫的冶煉師範．梅克圖（傷害夠才打，拿鑄匠台和金幣）。',
+skip:['marsh/a2','marsh/a3','marsh/a4','jungle/b4','machine/c2','sanctum/d4','water/e4','water/e5','water/e8','water/e11','drown/g3','drown/g4','drown/g5','drown/g7','past/i2','past/i3','end3/k3'],
+alt:{'machine/c3':'進<b>龍蜥濕地</b>，點傳送點。找到被破壞的營地看那本日記，會標出<b>混沌神殿</b>的位置，第二次昇華要用。','machine/c7':'繼續找核心，還要兩顆：一顆開<b>黑顎</b>的房間，一顆開往聖域的門。放三個寶箱的補給室跳過。','water/e10':'撿<b>傑洛特顱骨</b>，右鍵使用，精魂永久 +30。'}},
+4:{lv:'約 48',t:'45 分鐘',t1:'約 1.5 小時',
+route:['金司馬區','凱吉灣','旅程之末','瓦卡帕努島','吟謠洞窟','尼加卡努','金氏島','火山迷窟','伯勞鳥之島','廢棄監獄','單獨禁閉室','悉妮蔻拉之眼','亡者之殿','祖靈的試煉','阿拉塔斯','挖掘','尼加卡努','部族之心'],
+tells:['凱吉灣：沿海岸線一直走，這張是直線。','瓦卡帕努島：鯊坑在海岸邊，沿外緣繞一圈；吟謠洞窟的頭目在正中央，入口在起點對面，沿外圈走。','伯勞鳥之島：幾乎是直線，沿懸崖往前。','廢棄監獄：像迷宮，門鎖住就找附近的拉桿；單獨禁閉室淹水時站上高台。','亡者之殿：主路是直線，三間考驗房就在路上，走進去就開始。','尼加卡努：沿地圖最外圍走最順，醫藥之環在中間（不用去）。','這一章的島嶼順序和地圖會隨聯盟種子變（攻略站說法），照本攻略的順序走就好。'],
+trial:'這一章沒有昇華試煉。祖靈的試煉是拿天賦點的劇情試煉，不是昇華。',
+bossSkip:'支線（地圖碎片、潮汐礁島、眼盲巨獸、火山之巢的魔像、掠奪者之角、兩座鐘）都在藏起來的步驟裡。',
+skip:['start/a6','start/a7','start/a8','start/a9','kedge/b3','whaka/c2','whaka/c3','whaka/c6','whaka/c7','whaka/c9','whaka/c10','whaka/c11','kin/d2','kin/d3','kin/d4','kin/d5','kin/d7','kin/d10','shrike/e2','shrike/e3','shrike/e6','prison/f5','prison/f7','varric','eye/h3','eye/h12','eye/h13','eye/h14','eye/h15','arastas/i3','arastas/i4','heart/j3'],
+alt:{'kedge/b2':'沿海岸線一直往前，這張圖是直線，沒有岔路。走私者的藏身處（地圖碎片）跳過。','kedge/b8':'開傳送門回金司馬區，找<b>丹尼格</b>交維里西姆錠，拿<b>維里西姆尖矢</b>。','heart/j5':'進<b>部族之心</b>，點傳送點，穿過叢林往頭目房走。'}},
+5:{lv:'54–55',t:'35 分鐘',t1:'約 1 小時',
+route:['奧瑞亞港口','藏匿處','費歐普羅斯貧民窟','蓄水池','守護神廣場','衛士角鬥場','永恆眾神殿','神聖陵墓','凋落陵墓','塞西莉亞的花園','墮落莊園','逸樂之窟','高階聖堂莊園','地窖迴廊','九之搖籃','附身大殿','貴族露臺','救贖者廣場'],
+tells:['費歐普羅斯貧民窟：沒有傳送點，一次走完，中途不要回城。','守護神廣場：主出口通往永恆眾神殿，先去角鬥場再回來走主出口。','神聖陵墓：先找凋落陵墓的入口，不要走往花園的主出口。','塞西莉亞的花園：直接找墮落莊園的入口，樹籬迷宮、溫室、棋桌都不用碰。','高階聖堂莊園：四個半身像一間一間開，小房間也要看。'],
+trial:'這一章沒有昇華試煉。',
+bossSkip:'墮道巨像（擋路才打）、歐力亞最後的門徒．法諾斯、凋落騎士．凱盧斯、貧民保姆．愛爾薩。',
+skip:['harbour/a3','crypt/d3','cradle/g2','varric5'],
+alt:{}},
+6:{lv:'58 以上',t:'30 分鐘',t1:'約 50 分鐘',
+route:['留存之境','腐化疆域','多里亞尼之夢','塔瓦凱之夢','阿薩拉之夢','歐莉雅娜之夢','巨獸領域','夢魘核心','高地神塔庇護所'],
+tells:['腐化疆域：三個夢境的入口都在這張圖，稀有怪血很多，擋路才打。','三個夢的順序不限；歐莉雅娜之夢要三個都做完才會開。','巨獸領域：稀有怪血很多，帶精髓的也跳過，直接往前找鬆動的薄膜。'],
+trial:'第三、四次昇華要 60 級以上的巨靈之幣或最後通牒雕刻，進終局再做，不擋輿圖。',
+bossSkip:'夢境裡的稀有怪（被棄置的原型機等）都沒有永久獎勵。',
+skip:['beast/f3'],
+alt:{}}};
+var SRG={
+rules:['只拿永久獎勵和主線必經的東西；支線、選打頭目、不必要的回城都跳過。速通模式已經把這些步驟藏起來。','只清擋路的怪，貼著外牆找路；同一張圖裡用檢查點互相傳送。','回城只在交任務、補藥劑、換裝時，一次辦完。','經驗：角色等級跟區域等級相差 3 +（角色等級 ÷ 16，無條件捨去）級以內拿全額經驗，超過就大減。低於 16 級時是 3 級、16–31 級是 4 級、32–47 級是 5 級、48 級以上是 6 級（社群整理的公式，不是官方）。落後時在下一張圖多清幾群怪補回來，不要回頭刷。'],
+build:['沒有小號裝：武器優先（大約每 10 級換一次），其次是移動速度鞋子，抗性第三章前維持 30% 以上、第四章結束補到 75%。','技能選範圍大、一鍵就能清一群的，頭目另外帶一個單體高傷害的技能。','小號裝（倉庫拿給新角色）：maxroll 的閃電箭小號（0.4 版）用鰥寡之托（Widowhail）配箭袋、勝者之冠（Crown of the Victor）、狐毛鎧（Foxshade）、苦行之履（Wanderlust）或閃爍步伐（Luminous Pace），27 級換顫慄之鋼（Thrillsteel），33 級換突襲（Bushwhack，移速鞋）。','1.0 改動：梅吉諾德的力量泉源（Meginord\'s Girdle）需求等級變成 40，前期穿不了；狐毛鎧滿血時移速提高為 20%。小號裝的其他數值以 1.0 實際物品為準。'],
+atlas:['第六章在夢魘核心打倒巨獸，看完劇情，跟現場的多里亞尼對話。','打開世界地圖，傳送到高地神塔庇護所。','找多里亞尼對話：領第二本專精之書（右鍵使用，+2 武器套裝天賦點），再拿第一顆換界石。','抗性補回 75%，把換界石放進地圖裝置，開第一張地圖 = 輿圖開啟。'],
+src:'時間目標是我們推估的：ExileCon 2026 競速（0.5.5f）冠軍第一到四章 1 小時 51 分（平均每章約 28 分）；speedrun.com 全劇情含全部永久獎勵紀錄 4 小時 02 分（0.3 版，四章加三個間章）。1.0 六章還沒有公開的速通紀錄。'};
+var EN={'浮腫米勒':"The Bloated Miller",'皆伐營地':"Clearfell Encampment",'皆伐':"Clearfell",'泥沼陋居':"Mud Burrow",'腐敗獸群．貝伊拉':"Beira of the Rotten Pack",'吞噬獸':"The Devourer",'葛瑞爾林':"The Grelwood",'荊棘懼怪':"The Brambleghast",'赤谷':"The Red Vale",'鐵鏽之王':"The Rust King",'纏縛陰林':"The Grim Tangle",'不朽帝國之墓':"Cemetery of the Eternals",'政務官陵墓':"Mausoleum of the Praetor",'永恆政務官．德雷文':"Draven, the Eternal Praetor",'配偶的墓室':"Tomb of the Consort",'政務官配偶．阿席妮雅':"Asinia, the Praetor's Consort",'無盡悲歌的拉克朗':"Lachlann of Endless Lament",'獵場':"Hunting Grounds",'鴉鈴':"The Crowbell",'弗雷索恩':"Freythorn",'迷霧之王':"The King in the Mists",'奧格姆農地':"Ogham Farmlands",'奧格姆村':"Ogham Village",'劊子手':"The Executioner",'宅第壁壘':"The Manor Ramparts",'奧格姆宅第':"Ogham Manor",'存活儀式．燭光':"Candlemass, the Living Rite",'吉恩諾伯爵':"Count Geonor",'遺忘墓穴':"Lost Catacombs",'瓦斯提里郊區':"Vastiri Outskirts",'撕裂者':"Rathbreaker",'阿杜拉車隊':"The Ardura Caravan",'莫頓挖石場':"Mawdun Quarry",'莫頓礦坑':"Mawdun Mine",'恐懼工程師．魯賈':"Rudja, the Dread Engineer",'叛徒之路':"Traitor's Passage",'哈拉妮關口':"The Halani Gates",'崛起之王．賈嫚拉':"Jamanra, the Risen King",'凱斯城':"Keth",'蟒蛇女王．卡巴拉':"Kabala, Constrictor Queen",'失落之城':"The Lost City",'掩埋神殿':"Buried Shrines",'遺忘之子．阿薩里恩':"Azarian, the Forsaken Son",'乳齒象惡地':"Mastodon Badlands",'無光通道':"Lightless Passage",'靈魂之井':"The Well of Souls",'骨坑':"The Bone Pits",'泰坦之谷':"Valley of the Titans",'泰坦石窟':"The Titan Grotto",'巨像．札爾瑪拉斯':"Zalmarath, the Colossus",'絲克瑪試煉':"Trial of the Sekhemas",'戴斯哈':"Deshar",'悼念之路':"Path of Mourning",'戴斯哈尖塔':"The Spires of Deshar",'卡洛翰的姐妹':"Sisters of Garukhan",'玷汙者托爾．谷爾':"Tor Gul, the Defiler",'無畏隊':"Dreadnought",'憎惡者．賈嫚拉':"Jamanra, the Abomination",'泰坦之顱':"Skull of the Titan",'風沙沼澤':"Sandswept Marsh",'根淤':"Rootdredge",'高地神塔營地':"Ziggurat Encampment",'叢林遺跡':"Jungle Ruins",'神威銀拳':"Mighty Silverfist",'感染荒地':"Infested Barrens",'劇毒墓穴':"The Venom Crypts",'龍蜥濕地':"Chimeral Wetlands",'混沌神殿':"The Temple of Chaos",'龍蜥．欽路錫安':"Xyclucian, the Chimera",'吉卡尼的機械迷城':"Jiquani's Machinarium",'遺忘的黑顎':"Blackjaw, the Remnant",'吉卡尼的聖域':"Jiquani's Sanctum",'核心守衛．茲科亞特':"Zicoatl, Warden of the Core",'瑪特蘭水道':"The Matlan Waterways",'阿札克泥沼':"The Azak Bog",'沼澤女巫．尹娜杜克':"Ignagduk, the Bog Witch",'淹沒之城':"The Drowned City",'熔岩寶庫':"The Molten Vault",'冶煉師範．梅克圖':"Mektul, the Forgemaster",'污垢頂峰':"Apex of Filth",'污垢女王':"The Queen of Filth",'科佩克神殿':"Temple of Kopec",'豔陽神聖主教．凱亞祖利':"Ketzuli, High Priest of the Sun",'奧札爾':"Utzaal",'邪魔毒蛇．納普阿茲':"Viper Napuatzi",'阿戈拉':"Aggorat",'漆黑密室':"The Black Chambers",'皇家奇術師．多里亞尼':"Doryani, Royal Thaumaturge",'多里亞尼的凱旋':"Doryani's Triumph",'金司馬區':"Kingsmarch",'凱吉灣':"Kedge Bay",'旅程之末':"Journey's End",'恐懼造物．歐姆弗畢亞':"Omniphobia, Fear Manifest",'瓦卡帕努島':"Whakapanu Island",'大白鯊':"Great White One",'吟謠洞窟':"Singing Caverns",'死亡之謠．黛莫拉':"Diamora, the Song of Death",'尼加卡努':"Ngakanu",'金氏島':"Isle of Kin",'眼盲巨獸':"The Blind Beast",'火山迷窟':"Volcanic Warrens",'金氏領主．克魯托克':"Krutog, Lord of Kin",'伯勞鳥之島':"Shrike Island",'天之禍殃':"Scourge of the Skies",'掠奪者之角':"Plunder's Point",'廢棄監獄':"Abandoned Prison",'單獨禁閉室':"Solitary Confinement",'囚犯':"The Prisoner",'悉妮蔻拉之眼':"Eye of Hinekora",'亡者之殿':"Halls of the Dead",'白之亞瑪':"Yama The White",'祖靈的試煉':"Trial of the Ancestors",'荒廢哨站':"Deserted Post",'阿拉塔斯':"Arastas",'救贖者之手．托維安':"Torvian, Hand of the Saviour",'挖掘':"The Excavation",'烏托邦的第一使者．本篤特斯':"Benedictus, First Herald of Utopia",'部族之心':"Heart of the Tribe",'酋長．塔瓦凱':"Tavakai, the Chieftain",'奧瑞亞港口':"Oriath Harbour",'監守中士．奧迪格':"Odyg, the Watch Sergeant",'藏匿處':"The Hideaway",'費歐普羅斯貧民窟':"Slums of Theopolis",'蓄水池':"The Cisterns",'貧民保姆．愛爾薩':"Ursea, Matron of the Slumborn",'害獸領主':"The Vermin Lord",'守護神廣場':"Plaza of Patrons",'衛士角鬥場':"The Grand Arena",'墮道巨像':"The Profane Colossus",'特拉特斯獨眼巨人．薩克斯':"Thrax, Cyclops of Trarthus",'永恆眾神殿':"Eternal Pantheon",'神聖陵墓':"The Hallowed Tombs",'凋落陵墓':"Blighted Crypt",'凋落之心':"Heart of the Blight",'塞西莉亞的花園':"Gardens of Cecilia",'墮落莊園':"Fallen Estates",'逸樂之窟':"Den of Pleasure",'墮落邪豬．歐爾曼多':"Armando, the Showman",'高階聖堂莊園':"Estate of the High Templar",'受折磨的野獸．席洛':"Siro, the Tortured Beast",'地窖迴廊':"The Undercroft",'九之搖籃':"Cradle of the Nine",'九之守護者．保利厄斯':"Paulius, Protector of the Nine",'附身大殿':"The Procession Hall",'烏托邦祭司長．尼祿':"Nero, Pontifex of Utopia",'貴族露臺':"Noble Terraces",'救世者之槌．馬格努斯':"Magnus, Gavel of the Saviour",'救贖者廣場':"Square of the Saviour",'救世者．魯默里厄斯':"Lumerius, the Saviour",'留存之境':"All That Remains",'腐化疆域':"Corrupted Expanse",'多里亞尼之夢':"Doryani's Dream",'奇才．多里亞尼':"Doryani, the Prodigium",'塔瓦凱之夢':"Tavakai's Dream",'尼加庫拉馬寇伊．塔瓦凱':"Tavakai, the Ngakuramakoi",'阿薩拉之夢':"Asala's Dream",'無盡之泉絲克瑪．阿薩拉':"Asala, the Divine Sekhema",'歐莉雅娜之夢':"Oriana's Dream",'支離破碎．歐莉雅娜':"Oriana, the Fractured",'巨獸領域':"Domain of the Beast",'夢魘核心':"Nexus of Nightmare",'巨獸':"The Beast",'遠古之蹄．埃克巴勃':"Ekbab, Ancient Steed",'凋落騎士．凱盧斯':"Caelus, Blighted Knight",'河岸':"The Riverbank",'叛徒．芭芭拉':"Balbala, the Traitor",'哈特林統帥':"Captain Hartlin",'腐敗的德魯伊．厄維格':"The Rotten Druid",'凋落憎惡':"Blighted Revulsion",'死亡領主．伊克塔':"Iktab, the Deathlord",'大地粉碎者．魔籠':"Rattlecage, the Earthbreaker",'高地神塔庇護所':"Ziggurat Refuge",'沉默之廳':"The Silent Hall",'正義女神':"Goddess of Justice",'惡言的納瑞格':"Narag of the Vile Word",'凱斯的第九寶藏':"The Ninth Treasure of Keth",'歐力亞最後的門徒．法諾斯':"Phanos, Last Disciple of Auria"};
+
+// 路線示意圖的畫法（2026-12-19）。資料在 diagrams.js（DG），這裡只把一張圖的規格畫成 SVG 字串。
+// 攻略懸浮窗（build.py 併進 guide.html）和查價器的章節助手（sync 腳本原樣複製 + export）共用這一份，不要另外改複本。
+// 不依賴任何東西：只用字串，不碰 DOM。畫不出來（規格壞掉）就丟例外，呼叫端自己接住、不顯示。
+//
+// 規格：{ id, a: 區域名, m: 'pos'（有位置）| 'flow'（方向不固定，只照順序）, e: 元素[], p?: 路線點[[x,y],...], pr?: 路線依據 }
+//   q: [[步驟編號, 原文片段], ...]（check_guide.js 逐字比對）
+//   元素 { k: 種類, l: 文字, r: 依據（q 的索引，或索引陣列）, x?, y?（0–100）, d?: 線 / 範圍的點, u?: 1 位置不確定, o?: 1 可跳過, lp?: 't'|'b'|'l'|'r' 文字位置 }
+//   pos 模式：有 x/y = 點、有 d = 地形、都沒有 = 列在「位置不固定」那一行；k = 'note' 一律是圖下的一行字。
+// 選項 { theme?, dim?: (步驟編號, 原文片段, 依據索引) => boolean（速通模式：那一步藏起或改寫後沒有這段文字；元素的依據全部淡化才淡化）, text?: { disclaimer, flow, loose, dim } }
+var DIAGRAM_TEXT = { disclaimer: '示意圖，依文字訣竅繪製，實際地形會變', flow: '方向不固定，只照順序', loose: '位置不固定：', dim: '（速通略過）' }
+var DIAGRAM_THEME = { bg: '#0a2a2f', map: '#0e353b', frame: '#245a61', ink: '#e9f6f2', sub: '#a3c1bf', path: '#ff8a6b' }
+// 點的種類：顏色 + 圖示
+var DIAGRAM_ICONS = {
+  in: '#4fd18b', out: '#6fd3ff', wp: '#5aa9ff', boss: '#ff6b5b', chest: '#e8c35a', npc: '#c8b6ff',
+  item: '#ffb36b', quest: '#d58bff', trial: '#4fd1c5', cave: '#c79a62', warn: '#ffcc4d'
+}
+// 地形種類：線（coast / river / road / wall / cliff / bridge）、範圍（zone / village / room / lake / lava / island，d = [[x1,y1],[x2,y2]]）
+var DIAGRAM_LINES = { coast: 1, river: 1, road: 1, wall: 1, cliff: 1, bridge: 1 }
+var DIAGRAM_ZONES = { zone: 1, village: 1, room: 1, lake: 1, lava: 1, island: 1 }
+
+function renderDiagram (d, opt) {
+  opt = opt || {}
+  var T = Object.assign({}, DIAGRAM_THEME, opt.theme || {})
+  var TX = Object.assign({}, DIAGRAM_TEXT, opt.text || {})
+  var dim = typeof opt.dim === 'function' ? opt.dim : function () { return false }
+  if (!d || typeof d !== 'object' || !Array.isArray(d.e) || (d.m !== 'pos' && d.m !== 'flow')) throw new Error('diagram: bad spec')
+  var W = 300
+  var out = []
+  var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;') }
+  var n1 = function (v) { return Math.round(v * 10) / 10 }
+  var tw = function (s, fs) {
+    var w = 0
+    for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i); w += c > 0x2e80 ? fs : c === 32 ? fs * 0.3 : fs * 0.56 }
+    return w
+  }
+  var wrap = function (s, fs, max) {
+    // 英數字（+10%、×2）不拆開；右括號、頓號、逗號不放行首
+    var toks = s.match(/[A-Za-z0-9+\-%.×]+|[\s\S]/g) || [], lines = [], cur = ''
+    for (var i = 0; i < toks.length; i++) {
+      var next = cur + toks[i]
+      if (cur && tw(next, fs) > max && !/^[）)、，。：]/.test(toks[i])) { lines.push(cur); cur = toks[i] } else cur = next
+    }
+    if (cur) lines.push(cur)
+    return lines
+  }
+  var text = function (x, y, s, fs, color, anchor, weight) {
+    // 深色描邊讓字壓在地形上也看得清楚
+    return '<text x="' + n1(x) + '" y="' + n1(y) + '" font-size="' + fs + '" fill="' + color + '" text-anchor="' + (anchor || 'middle') + '"' +
+      (weight ? ' font-weight="' + weight + '"' : '') + ' stroke="' + T.bg + '" stroke-width="3" paint-order="stroke" stroke-linejoin="round">' + esc(s) + '</text>'
+  }
+  // 依據 → 步驟編號；速通模式藏起那一步 = 淡化
+  var idx = function (e) { return [].concat(e.r == null ? [] : e.r).filter(function (i) { return d.q && d.q[i] }) }
+  var dimmed = function (e) { var rs = idx(e); return rs.length > 0 && rs.every(function (i) { return dim(d.q[i][0], d.q[i][1], i) }) }
+  var faded = function (e) { return !!e.o || dimmed(e) }
+  var labelOf = function (e) { return String(e.l || '') + (e.u ? '？' : '') + (!e.o && !Array.isArray(e.d) && dimmed(e) ? TX.dim : '') }
+  var icon = function (k, x, y) {
+    var c = DIAGRAM_ICONS[k] || T.sub
+    var s = ''
+    if (k === 'in') s = '<circle cx="' + x + '" cy="' + y + '" r="7" fill="' + c + '"/><path d="M' + (x - 2.5) + ' ' + (y - 4) + 'L' + (x + 4) + ' ' + y + 'L' + (x - 2.5) + ' ' + (y + 4) + 'Z" fill="' + T.bg + '"/>'
+    else if (k === 'out') s = '<rect x="' + (x - 6) + '" y="' + (y - 7) + '" width="12" height="14" rx="2" fill="' + T.bg + '" stroke="' + c + '" stroke-width="2"/><path d="M' + (x - 3) + ' ' + y + 'H' + (x + 3) + 'M' + (x + 0.5) + ' ' + (y - 3) + 'L' + (x + 3.5) + ' ' + y + 'L' + (x + 0.5) + ' ' + (y + 3) + '" stroke="' + c + '" stroke-width="1.6" fill="none"/>'
+    else if (k === 'wp') s = '<path d="M' + x + ' ' + (y - 8) + 'L' + (x + 7) + ' ' + y + 'L' + x + ' ' + (y + 8) + 'L' + (x - 7) + ' ' + y + 'Z" fill="' + c + '"/><circle cx="' + x + '" cy="' + y + '" r="2.4" fill="' + T.bg + '"/>'
+    else if (k === 'boss') s = '<circle cx="' + x + '" cy="' + y + '" r="7.5" fill="' + c + '"/><path d="M' + (x - 4) + ' ' + (y + 2.5) + 'L' + (x - 4) + ' ' + (y - 3) + 'L' + (x - 1.5) + ' ' + (y - 0.5) + 'L' + x + ' ' + (y - 4) + 'L' + (x + 1.5) + ' ' + (y - 0.5) + 'L' + (x + 4) + ' ' + (y - 3) + 'L' + (x + 4) + ' ' + (y + 2.5) + 'Z" fill="' + T.bg + '"/>'
+    else if (k === 'chest') s = '<rect x="' + (x - 7) + '" y="' + (y - 5) + '" width="14" height="10" rx="1.5" fill="' + c + '"/><path d="M' + (x - 7) + ' ' + (y - 1) + 'H' + (x + 7) + '" stroke="' + T.bg + '" stroke-width="1.4"/><rect x="' + (x - 1.5) + '" y="' + (y - 2.5) + '" width="3" height="3.5" fill="' + T.bg + '"/>'
+    else if (k === 'npc') s = '<circle cx="' + x + '" cy="' + (y - 3.5) + '" r="3.2" fill="' + c + '"/><path d="M' + (x - 6) + ' ' + (y + 7) + 'Q' + x + ' ' + (y - 4) + ' ' + (x + 6) + ' ' + (y + 7) + 'Z" fill="' + c + '"/>'
+    else if (k === 'item') s = '<path d="M' + x + ' ' + (y - 7) + 'L' + (x + 5.5) + ' ' + y + 'L' + x + ' ' + (y + 7) + 'L' + (x - 5.5) + ' ' + y + 'Z" fill="' + c + '" stroke="' + T.bg + '" stroke-width="1"/><path d="M' + (x - 5.5) + ' ' + y + 'H' + (x + 5.5) + '" stroke="' + T.bg + '" stroke-width="1"/>'
+    else if (k === 'quest') {
+      var p = []
+      for (var i = 0; i < 10; i++) { var a = Math.PI / 5 * i - Math.PI / 2, rr = i % 2 ? 3.2 : 7.5; p.push(n1(x + Math.cos(a) * rr) + ' ' + n1(y + Math.sin(a) * rr)) }
+      s = '<path d="M' + p.join('L') + 'Z" fill="' + c + '"/>'
+    } else if (k === 'trial') {
+      var h = []
+      for (var j = 0; j < 6; j++) { var b = Math.PI / 3 * j; h.push(n1(x + Math.cos(b) * 7.5) + ' ' + n1(y + Math.sin(b) * 7.5)) }
+      s = '<path d="M' + h.join('L') + 'Z" fill="none" stroke="' + c + '" stroke-width="2.2"/><circle cx="' + x + '" cy="' + y + '" r="2.2" fill="' + c + '"/>'
+    } else if (k === 'cave') s = '<path d="M' + (x - 8) + ' ' + (y + 5) + 'Q' + (x - 8) + ' ' + (y - 7) + ' ' + x + ' ' + (y - 7) + 'Q' + (x + 8) + ' ' + (y - 7) + ' ' + (x + 8) + ' ' + (y + 5) + 'Z" fill="' + c + '"/><path d="M' + (x - 3.5) + ' ' + (y + 5) + 'Q' + (x - 3.5) + ' ' + (y - 2.5) + ' ' + x + ' ' + (y - 2.5) + 'Q' + (x + 3.5) + ' ' + (y - 2.5) + ' ' + (x + 3.5) + ' ' + (y + 5) + 'Z" fill="' + T.bg + '"/>'
+    else if (k === 'warn') s = '<path d="M' + x + ' ' + (y - 7.5) + 'L' + (x + 7.5) + ' ' + (y + 6) + 'L' + (x - 7.5) + ' ' + (y + 6) + 'Z" fill="' + c + '"/><path d="M' + x + ' ' + (y - 3) + 'V' + (y + 1.5) + 'M' + x + ' ' + (y + 3) + 'V' + (y + 4.2) + '" stroke="' + T.bg + '" stroke-width="1.8"/>'
+    else s = '<circle cx="' + x + '" cy="' + y + '" r="6" fill="' + c + '"/>'
+    return s
+  }
+  // 一行圖示 + 文字（「位置不固定」那一行）；會換行，傳回用掉的高度
+  var inlineList = function (items, y0, head) {
+    var x = 8, y = y0 + 11, s = text(x, y + 3.5, head, 10, T.sub, 'start')
+    x += tw(head, 10) + 4
+    items.forEach(function (e) {
+      var lb = labelOf(e), w = 16 + tw(lb, 10) + 8
+      if (x + w > W - 4) { x = 8 + tw(head, 10) + 4; y += 17 }
+      s += '<g' + (faded(e) ? ' opacity="0.45"' : '') + '>' + icon(e.k, x + 6, y) + text(x + 15, y + 3.5, lb, 10, T.ink, 'start') + '</g>'
+      x += w
+    })
+    return { svg: s, h: y - y0 + 10 }
+  }
+  var notesOf = function (es, y0) {
+    var s = '', y = y0
+    es.forEach(function (e) {
+      wrap(String(e.l), 10, W - 20).forEach(function (ln, i) { y += 13; s += text(i ? 16 : 10, y, (i ? '' : '・') + ln, 10, T.sub, 'start') })
+    })
+    return { svg: s, h: y - y0 + (es.length ? 4 : 0) }
+  }
+
+  var body = '', y = 0
+  var head = String(d.a || '')
+  body += text(8, 14, head, 12, T.ink, 'start', '700')
+  if (d.m === 'flow') body += text(W - 8, 14, TX.flow, 10, T.sub, 'end')
+  y = 22
+  var notes = d.e.filter(function (e) { return e.k === 'note' })
+  var els = d.e.filter(function (e) { return e.k !== 'note' })
+
+  if (d.m === 'pos') {
+    // 只畫用到的高度（直線型的圖不要留一大片空白）
+    var ys = []
+    els.forEach(function (e) { if (Array.isArray(e.d)) e.d.forEach(function (q) { ys.push(q[1]) }); else if (typeof e.y === 'number') ys.push(e.y) })
+    ;(d.p || []).forEach(function (q) { ys.push(q[1]) })
+    var y0 = ys.length ? Math.max(0, Math.min.apply(null, ys) - 14) : 0, y1 = ys.length ? Math.min(100, Math.max.apply(null, ys) + 14) : 100
+    var X = function (v) { return 12 + v * 2.76 }, top = y, Y = function (v) { return top + 8 + (v - y0) * 1.5 }, mapH = Math.round((y1 - y0) * 1.5 + 16)
+    body += '<rect x="4" y="' + top + '" width="' + (W - 8) + '" height="' + mapH + '" rx="8" fill="' + T.map + '" stroke="' + T.frame + '"/>'
+    // 地形
+    els.forEach(function (e) {
+      if (!Array.isArray(e.d)) return
+      var g = ''
+      if (DIAGRAM_ZONES[e.k]) {
+        var x1 = X(Math.min(e.d[0][0], e.d[1][0])), x2 = X(Math.max(e.d[0][0], e.d[1][0])), y1 = Y(Math.min(e.d[0][1], e.d[1][1])), y2 = Y(Math.max(e.d[0][1], e.d[1][1]))
+        if (e.k === 'lake' || e.k === 'lava' || e.k === 'island') {
+          var fill = e.k === 'lake' ? '#2a6f9a' : e.k === 'lava' ? '#b4542a' : '#1d4a3f'
+          g = '<ellipse cx="' + n1((x1 + x2) / 2) + '" cy="' + n1((y1 + y2) / 2) + '" rx="' + n1((x2 - x1) / 2) + '" ry="' + n1((y2 - y1) / 2) + '" fill="' + fill + '" fill-opacity="' + (e.k === 'island' ? 0.9 : 0.45) + '"' + (e.k === 'island' ? ' stroke="#3b8fb5" stroke-width="3"' : '') + '/>'
+          if (e.l) g += text((x1 + x2) / 2, y1 + 12, labelOf(e), 9.5, T.sub)
+        } else {
+          var stroke = e.k === 'village' ? '#b49a6a' : e.k === 'room' ? '#8aa3a6' : T.frame
+          g = '<rect x="' + n1(x1) + '" y="' + n1(y1) + '" width="' + n1(x2 - x1) + '" height="' + n1(y2 - y1) + '" rx="6" fill="' + (e.k === 'room' ? '#ffffff' : 'none') + '" fill-opacity="0.04" stroke="' + stroke + '" stroke-width="1.5"' + (e.k === 'room' ? '' : ' stroke-dasharray="5 3"') + '/>'
+          if (e.l) g += e.lp === 'r' ? text(x2 - 5, y1 + 11, labelOf(e), 9.5, T.sub, 'end') : text(x1 + 5, y1 + 11, labelOf(e), 9.5, T.sub, 'start')
+        }
+      } else if (DIAGRAM_LINES[e.k]) {
+        var pts = e.d.map(function (q) { return n1(X(q[0])) + ' ' + n1(Y(q[1])) }).join('L')
+        var st = { coast: '<path d="M' + pts + '" stroke="#3b8fb5" stroke-width="10" stroke-opacity="0.35" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M' + pts + '" stroke="#5ab8e0" stroke-width="1.6" fill="none"/>',
+          river: '<path d="M' + pts + '" stroke="#3f9bd0" stroke-width="5" stroke-opacity="0.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+          road: '<path d="M' + pts + '" stroke="#b08a5a" stroke-width="2.5" stroke-dasharray="4 3" fill="none"/>',
+          wall: '<path d="M' + pts + '" stroke="#8a9aa0" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+          cliff: '<path d="M' + pts + '" stroke="#a38f73" stroke-width="7" stroke-dasharray="1.5 2.5" fill="none"/><path d="M' + pts + '" stroke="#a38f73" stroke-width="1.6" fill="none"/>',
+          bridge: '<path d="M' + pts + '" stroke="#c79a62" stroke-width="7" fill="none" stroke-linecap="butt"/><path d="M' + pts + '" stroke="' + T.map + '" stroke-width="3" fill="none"/>' }
+        g = st[e.k]
+        if (e.l) {
+          var a0 = e.d[0], a1 = e.d[e.d.length - 1], lx = X((a0[0] + a1[0]) / 2), ly = Y((a0[1] + a1[1]) / 2)
+          var lp = e.lp || 't'
+          g += text(lx + (lp === 'l' ? -6 : lp === 'r' ? 6 : 0), ly + (lp === 'b' ? 14 : lp === 't' ? -7 : 4), labelOf(e), 9.5, T.sub, lp === 'l' ? 'end' : lp === 'r' ? 'start' : 'middle')
+        }
+      } else throw new Error('diagram ' + d.id + ': unknown land ' + e.k)
+      body += e.o ? '<g opacity="0.45">' + g + '</g>' : g // 地形不跟著速通模式淡化，只看 o
+    })
+    // 路線
+    if (Array.isArray(d.p) && d.p.length > 1) {
+      var pp = d.p.map(function (q) { return [X(q[0]), Y(q[1])] })
+      body += '<path d="M' + pp.map(function (q) { return n1(q[0]) + ' ' + n1(q[1]) }).join('L') + '" stroke="' + T.path + '" stroke-width="2" stroke-dasharray="5 4" fill="none" stroke-linejoin="round"/>'
+      var e1 = pp[pp.length - 1], e0 = pp[pp.length - 2], ang = Math.atan2(e1[1] - e0[1], e1[0] - e0[0])
+      var tip = [e1[0] - Math.cos(ang) * 9, e1[1] - Math.sin(ang) * 9]
+      body += '<path d="M' + n1(tip[0] + Math.cos(ang) * 6) + ' ' + n1(tip[1] + Math.sin(ang) * 6) + 'L' + n1(tip[0] + Math.cos(ang + 2.5) * 5) + ' ' + n1(tip[1] + Math.sin(ang + 2.5) * 5) + 'L' + n1(tip[0] + Math.cos(ang - 2.5) * 5) + ' ' + n1(tip[1] + Math.sin(ang - 2.5) * 5) + 'Z" fill="' + T.path + '"/>'
+    }
+    // 點
+    els.forEach(function (e) {
+      if (Array.isArray(e.d) || typeof e.x !== 'number') return
+      var cx = n1(X(e.x)), cy = n1(Y(e.y)), lb = labelOf(e), lp = e.lp || 'b', fs = 10.5
+      var g = (e.u ? '<circle cx="' + cx + '" cy="' + cy + '" r="11" fill="none" stroke="' + T.sub + '" stroke-dasharray="2.5 2.5"/>' : '') + icon(e.k, cx, cy)
+      var w = tw(lb, fs), lx = cx, ly = cy + 19, an = 'middle'
+      if (lp === 't') ly = cy - 13
+      if (lp === 'l') { lx = cx - 13; ly = cy + 4; an = 'end'; if (lx - w < 4) { lx = 4 + w } }
+      else if (lp === 'r') { lx = cx + 13; ly = cy + 4; an = 'start'; if (lx + w > W - 4) lx = W - 4 - w }
+      else lx = Math.min(W - 4 - w / 2, Math.max(4 + w / 2, cx))
+      g += text(lx, ly, lb, fs, T.ink, an)
+      body += '<g' + (faded(e) ? ' opacity="0.45"' : '') + '>' + g + '</g>'
+    })
+    y = top + mapH
+    var loose = els.filter(function (e) { return !Array.isArray(e.d) && typeof e.x !== 'number' })
+    if (loose.length) { var L = inlineList(loose, y + 2, TX.loose); body += L.svg; y += L.h + 2 }
+  } else {
+    // 方向不固定：照順序排成蛇形（一列三個，下一列反過來），不畫任何地形
+    var cols = 3, cw = (W - 16) / cols, rh = 62, y0 = y + 4
+    var pos = els.map(function (e, i) {
+      var row = Math.floor(i / cols), c = i % cols
+      if (row % 2) c = cols - 1 - c
+      return { x: 8 + cw * c + cw / 2, y: y0 + row * rh + 14, row: row, c: c }
+    })
+    var lines = ''
+    for (var i2 = 0; i2 + 1 < pos.length; i2++) {
+      var a2 = pos[i2], b2 = pos[i2 + 1]
+      if (a2.row === b2.row) {
+        var dir = b2.x > a2.x ? 1 : -1, xa = a2.x + dir * 13, xb = b2.x - dir * 13
+        lines += '<path d="M' + n1(xa) + ' ' + a2.y + 'H' + n1(xb - dir * 5) + '" stroke="' + T.path + '" stroke-width="2"/><path d="M' + n1(xb) + ' ' + a2.y + 'L' + n1(xb - dir * 6) + ' ' + (a2.y - 4) + 'L' + n1(xb - dir * 6) + ' ' + (a2.y + 4) + 'Z" fill="' + T.path + '"/>'
+      } else {
+        // 換列：從外側繞下去
+        var side = a2.c === cols - 1 ? 1 : -1, xe = side > 0 ? W - 5 : 5, xs = a2.x + side * 13
+        lines += '<path d="M' + n1(xs) + ' ' + a2.y + 'H' + xe + 'V' + b2.y + 'H' + n1(xs + side * 5) + '" stroke="' + T.path + '" stroke-width="2" fill="none"/><path d="M' + n1(xs) + ' ' + b2.y + 'L' + n1(xs + side * 6) + ' ' + (b2.y - 4) + 'L' + n1(xs + side * 6) + ' ' + (b2.y + 4) + 'Z" fill="' + T.path + '"/>'
+      }
+    }
+    body += lines
+    els.forEach(function (e, i) {
+      var q = pos[i], ls = wrap(labelOf(e), 10, cw - 8).slice(0, 3)
+      var g = (e.u ? '<circle cx="' + n1(q.x) + '" cy="' + q.y + '" r="11" fill="none" stroke="' + T.sub + '" stroke-dasharray="2.5 2.5"/>' : '') + icon(e.k, n1(q.x), q.y)
+      ls.forEach(function (ln, j) { g += text(q.x, q.y + 20 + j * 12, ln, 10, T.ink) })
+      body += '<g' + (faded(e) ? ' opacity="0.45"' : '') + '>' + g + '</g>'
+    })
+    y = y0 + Math.ceil(els.length / cols) * rh - 4
+  }
+  if (notes.length) { var N = notesOf(notes, y); body += N.svg; y += N.h }
+  y += 14
+  body += text(W - 6, y, TX.disclaimer, 9, T.sub, 'end')
+  y += 6
+  var title = head + '：' + els.map(function (e) { return labelOf(e) }).filter(Boolean).join('、') + '。' + TX.disclaimer
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + n1(y) + '" width="100%" role="img" data-diagram="' + esc(d.id) + '" style="display:block;max-width:' + W * 1.6 + 'px" font-family="Microsoft JhengHei UI, Microsoft JhengHei, Noto Sans TC, sans-serif">' +
+    '<title>' + esc(title) + '</title><rect width="' + W + '" height="' + n1(y) + '" rx="8" fill="' + T.bg + '"/>' + body + '</svg>'
+}
+
+/** 依據（每張圖下方的小字）：「依據：步驟原文片段；…」 */
+function diagramSource (d) {
+  return (d && Array.isArray(d.q) ? d.q : []).map(function (x) { return '「' + x[1] + '」' }).join('')
+}
+
+// 路線示意圖（2026-12-19）。每張圖都是照本攻略的文字畫的，不是遊戲地圖：地圖每次會從幾種版型隨機挑，圖上一律寫「示意圖」。
+// DG[章] = 圖[]；畫法在 diagram.js（renderDiagram），欄位說明也在那裡。
+//   id 每章唯一、st = 這張圖屬於哪一站（A[章] 的站 id）、s = 這張圖涵蓋的步驟（同站寫步驟 id，別站寫「站id/步驟id」）。
+//   q = 依據：[步驟, 原文片段]，步驟可寫 'm'（這一站的說明）或 'tell:N'（speedrun.js 這一章的第 N 條找路訣竅）；片段必須逐字出現在那段文字裡（去掉標記）。
+//   每個元素的 r 指向 q；check_guide.js 會擋：依據不存在 / 片段對不上 / 沒用到的依據 / 座標超出 0–100 / 步驟不存在。
+//   m: 'pos' = 文字有講方位（中間、角落、對面、沿海岸、直線、最深處……）才畫位置；'flow' = 文字沒講方位，只畫順序（入口 → 目標 → 出口），圖上標「方向不固定」。
+//   u: 1 = 文字只說「在某處（沿海岸、角落）」但沒說是哪裡，圖上加虛線圈和「？」；o: 1 = 本攻略說可以跳過。
+//   左右上下只是排版：沒有指北針。文字有寫「東側」「南偏東」的照小地圖上北下南擺，標籤保留原文。
+var DG={
+1:[
+{id:'river',st:'river',a:'河岸',m:'pos',s:['a1','a2','a3','a4'],
+q:[['m','一條路走到底'],['a2','路中間的大寶箱一定要開'],['a3','走到底打浮腫米勒'],['a4','進皆伐營地']],
+e:[{k:'in',x:4,y:55,r:0,l:'入口'},{k:'chest',x:46,y:55,r:1,l:'路中間：大寶箱（技能寶石）'},{k:'boss',x:80,y:55,r:2,l:'浮腫米勒',lp:'t'},{k:'out',x:96,y:55,r:3,l:'皆伐營地',lp:'b'}],
+p:[[4,55],[93,55]]},
+{id:'clear',st:'clear',a:'皆伐',m:'pos',s:['b1','b2','b3','b4','b5','b7'],
+q:[['b1','進皆伐，點傳送點'],['b1','順著地上的大爪痕走，會找到泥沼陋居的地洞'],['b2','地圖上有個神祕營地'],['b3','找到積雪的小山坡，打腐敗獸群．貝伊拉'],['b7','走到另一頭進葛瑞爾林']],
+e:[{k:'in',x:4,y:72,r:0,l:'入口（傳送點）'},{k:'road',d:[[38,72],[46,30]],r:1,l:'沿大爪痕',lp:'r'},{k:'cave',x:47,y:20,r:1,l:'泥沼陋居的地洞',u:1,lp:'r'},{k:'out',x:96,y:72,r:4,l:'另一頭：葛瑞爾林'},
+{k:'chest',r:2,l:'神祕營地（儲物箱）'},{k:'boss',r:3,l:'積雪小山坡：貝伊拉'}],
+p:[[4,72],[93,72]]},
+{id:'grelwood',st:'tree',a:'葛瑞爾林',m:'pos',s:['c1','c2','c3','c4','c8','c9','tomb/d1'],
+q:[['c1','點傳送點。在附近找到攝魂之樹'],['c4','入口在傳送點的對面'],['c3','找到女巫小屋，開裡面的大鍋'],['c2','打荊棘懼怪'],['tomb/d1','找地洞進纏縛陰林']],
+e:[{k:'wp',x:12,y:55,r:0,l:'傳送點'},{k:'quest',x:24,y:25,r:0,l:'附近：攝魂之樹',lp:'r'},{k:'out',x:92,y:55,r:1,l:'對面：赤谷入口',lp:'t'},
+{k:'chest',r:2,l:'女巫小屋（大鍋）'},{k:'boss',r:3,l:'荊棘懼怪'},{k:'cave',r:4,l:'往纏縛陰林的地洞'}],
+p:[[12,55],[89,55]]},
+{id:'redvale',st:'tree',a:'赤谷',m:'flow',s:['c5','c6'],
+q:[['c4','進赤谷'],['c5','三座鐵鏽方尖碑，哪座先都可以'],['c6','第三座會叫出鐵鏽之王'],['c6','三件都要撿'],['c7','回營地找倫利']],
+e:[{k:'in',r:0,l:'入口'},{k:'quest',r:1,l:'方尖碑（哪座先都可以）'},{k:'quest',r:1,l:'第二座方尖碑'},{k:'boss',r:2,l:'第三座：鐵鏽之王'},{k:'item',r:3,l:'三件符文物品都要撿'},{k:'out',r:4,l:'回營地找倫利'}]},
+{id:'tangle',st:'tomb',a:'纏縛陰林',m:'flow',s:['d1','d2','d3','d4'],
+q:[['d1','找地洞進纏縛陰林'],['d1','洞口附近的黃色蘑菇會爆炸'],['d2','樹根擋路，召喚烏娜對話'],['d3','三塊石頭圍著的符文陣，召喚法羅對話'],['d4','打腐敗的德魯伊．厄維格'],['d5','進不朽帝國之墓']],
+e:[{k:'in',r:0,l:'從地洞進來'},{k:'warn',r:1,l:'洞口黃色蘑菇會爆炸'},{k:'npc',r:2,l:'樹根擋路：召喚烏娜'},{k:'npc',r:3,l:'石頭圍的符文陣：召喚法羅'},{k:'boss',r:4,l:'德魯伊．厄維格'},{k:'out',r:5,l:'不朽帝國之墓'}]},
+{id:'cemetery',st:'tomb',a:'不朽帝國之墓',m:'flow',s:['d5','d6','d7','d8','d9','d10'],
+q:[['d5','點傳送點，跟迷失者．拉克朗對話'],['d7','進政務官陵墓，打永恆政務官．德雷文，撿他的鑰匙碎片'],['d8','回墓園，進配偶的墓室'],['d9','回墓園找拉克朗，打開紀念之門'],['d9','打無盡悲歌的拉克朗'],['d10','往前進獵場，先點傳送點再回城'],['d6','地圖邊緣有古老遺跡，開石棺拿一枚戒指']],
+e:[{k:'npc',r:0,l:'傳送點：拉克朗'},{k:'boss',r:1,l:'政務官陵墓：德雷文（鑰匙碎片）'},{k:'boss',r:2,l:'回墓園 → 配偶的墓室：阿席妮雅'},{k:'quest',r:3,l:'回墓園：紀念之門'},{k:'boss',r:4,l:'無盡悲歌的拉克朗'},{k:'out',r:5,l:'獵場（先點傳送點）'},
+{k:'note',r:6,l:'古老遺跡在地圖邊緣（石棺：戒指）。'}]},
+{id:'hunting',st:'hunt',a:'獵場',m:'pos',s:['e1','e2','e3','e4','village/f1'],
+q:[['e2','靠近地圖中間有一個祭祀神壇'],['e3','找到巨大的鐘，跟著鴉鈴走到牠的場地'],['e1','跟德爾溫對話'],['e5','進弗雷索恩'],['village/f1','走到奧格姆農地']],
+e:[{k:'zone',d:[[30,25],[70,75]],r:0,l:'地圖中間'},{k:'quest',x:50,y:52,r:0,l:'祭祀神壇'},
+{k:'npc',r:2,l:'德爾溫'},{k:'boss',r:1,l:'巨大的鐘 → 跟鴉鈴走'},{k:'out',r:3,l:'弗雷索恩'},{k:'out',r:4,l:'奧格姆農地'}]},
+{id:'freythorn',st:'hunt',a:'弗雷索恩',m:'pos',s:['e5','e6','e7'],
+q:[['e5','進弗雷索恩，點傳送點。完成三個小神壇的祭祀'],['e6','回到正中間，黑霧會散開。點最後的大神壇，打迷霧之王'],['tell:2','黑色光柱指著還沒做的小神壇（攻略站說法）']],
+e:[{k:'zone',d:[[36,32],[64,72]],r:1,l:'黑霧'},{k:'boss',x:50,y:55,r:1,l:'正中間：大神壇（迷霧之王）'},
+{k:'quest',x:12,y:18,r:0,l:'小神壇',u:1},{k:'quest',x:88,y:18,r:0,l:'小神壇',u:1},{k:'quest',x:88,y:86,r:0,l:'小神壇',u:1,lp:'l'},
+{k:'in',r:0,l:'入口（傳送點）'},{k:'note',r:2,l:'黑色光柱指著還沒做的小神壇（攻略站說法）。三個都做完再回正中間。'}]},
+{id:'farmlands',st:'village',a:'奧格姆農地',m:'pos',s:['f1','f2','f3'],
+q:[['f2','從傳送點往南偏東走，靠近地圖中間有烏娜的小屋'],['f2','點裡面的盒子拿烏娜的魯特琴'],['f3','看到麥田圈就進去'],['f4','進奧格姆村']],
+e:[{k:'wp',x:30,y:18,r:0,l:'傳送點',lp:'l'},{k:'road',d:[[33,24],[52,56]],r:0,l:'往南偏東',lp:'r'},{k:'quest',x:54,y:62,r:[0,1],l:'地圖中間：烏娜的小屋（魯特琴）'},
+{k:'quest',r:2,l:'麥田圈（瘋狗群）'},{k:'out',r:3,l:'奧格姆村'}]},
+{id:'village',st:'village',a:'奧格姆村',m:'flow',s:['f4','f9','f10','f11'],
+q:[['f4','進奧格姆村，點傳送點'],['f4','找到倫利的工作坊，撿鍛造工具'],['f9','走到底打劊子手'],['f10','拉平台上的拉桿，救下蕾堤絲'],['f11','進宅第壁壘']],
+e:[{k:'in',r:0,l:'入口（傳送點）'},{k:'quest',r:1,l:'倫利的工作坊（鍛造工具）'},{k:'boss',r:2,l:'走到底：劊子手'},{k:'quest',r:3,l:'平台拉桿：救蕾堤絲'},{k:'out',r:4,l:'宅第壁壘'}]},
+{id:'ramparts',st:'manor',a:'宅第壁壘',m:'pos',s:['g1'],
+q:[['g1','邊緣有絞刑架，點繩子拿輔助寶石'],['g1','傳送到宅第壁壘'],['g1','往前進奧格姆宅第']],
+e:[{k:'in',x:4,y:62,r:1,l:'入口'},{k:'quest',x:50,y:10,r:0,l:'邊緣：絞刑架（輔助寶石）',u:1,lp:'r'},{k:'out',x:96,y:62,r:2,l:'往前：奧格姆宅第',lp:'t'}],
+p:[[4,62],[93,62]]},
+{id:'manor',st:'manor',a:'奧格姆宅第',m:'pos',s:['g2','g3','g4','g5'],
+q:[['g2','在一樓找到詭異的祭壇，點上面的書，打存活儀式．燭光'],['tell:4','樓層是之字形，一樓頭目房在左邊，二樓就往右邊找（攻略站說法）'],['g4','往頭目房走'],['g5','打吉恩諾伯爵']],
+e:[{k:'room',d:[[2,56],[98,98]],r:1,l:'一樓：往左',lp:'r'},{k:'room',d:[[2,2],[98,44]],r:1,l:'二樓：往右',lp:'r'},
+{k:'in',x:88,y:84,r:1,l:'入口',u:1},{k:'boss',x:18,y:82,r:0,l:'一樓祭壇：燭光',lp:'t'},{k:'boss',x:86,y:22,r:[2,3],l:'頭目房：吉恩諾伯爵',lp:'l'},
+{k:'note',r:1,l:'之字形和左右方向是攻略站說法，沒有實測。'}],
+p:[[85,84],[23,84],[8,74],[8,28],[80,22]]}],
+2:[
+{id:'outskirts',st:'outskirt',a:'瓦斯提里郊區',m:'pos',s:['a1','a2','a3'],
+q:[['a1','點傳送點，往前找到車隊，跟札卡對話'],['a2','沿懸崖找鬣狗人，路上的營地有一個稀有寶箱'],['a3','打撕裂者'],['a4','進阿杜拉車隊']],
+e:[{k:'cliff',d:[[34,30],[98,30]],r:1,l:'懸崖',lp:'t'},{k:'wp',x:4,y:70,r:0,l:'傳送點',lp:'t'},{k:'npc',x:22,y:70,r:0,l:'車隊：札卡'},{k:'chest',x:54,y:52,r:1,l:'路上營地：稀有寶箱',u:1},{k:'boss',x:84,y:52,r:2,l:'撕裂者',u:1},
+{k:'out',r:3,l:'回札卡 → 阿杜拉車隊'}],
+p:[[4,70],[30,70],[42,52],[80,52]]},
+{id:'quarry',st:'mine',a:'莫頓挖石場',m:'flow',s:['b1'],
+q:[['b1','沙漠地圖選莫頓挖石場'],['b1','過橋後有法里登的補給箱'],['b1','過橋'],['b2','莫頓礦坑']],
+e:[{k:'in',r:0,l:'入口'},{k:'quest',r:2,l:'過橋'},{k:'chest',r:1,l:'補給箱（巧匠石）'},{k:'cave',r:3,l:'莫頓礦坑'}]},
+{id:'mine',st:'mine',a:'莫頓礦坑',m:'flow',s:['b2','b3','b4'],
+q:[['b2','點傳送點'],['b2','路上有一個精髓怪，一定會出現'],['b3','走到底打恐懼工程師．魯賈'],['b4','打開籠子救芮蘇']],
+e:[{k:'in',r:0,l:'入口（傳送點）'},{k:'boss',r:1,l:'路上：精髓怪'},{k:'boss',r:2,l:'走到底：魯賈'},{k:'npc',r:3,l:'籠子：芮蘇'}]},
+{id:'traitor',st:'gates',a:'叛徒之路',m:'flow',s:['c1','c2','c3','c4'],
+q:[['c1','沙漠地圖選叛徒之路，點傳送點'],['c2','找到六座雕像圍成的半圓樓梯。從那裡開始，跟著牆上的紙符走'],['c3','點開古代封印，再點掉三個符文封印，上到二樓'],['c4','打叛徒．芭芭拉，撿芭芭拉的巨靈之幣'],['c5','繼續往前進哈拉妮關口']],
+e:[{k:'in',r:0,l:'傳送點'},{k:'quest',r:1,l:'六座雕像的半圓樓梯'},{k:'quest',r:1,l:'跟著牆上的紙符走'},{k:'quest',r:2,l:'古代封印 + 三個符文封印'},{k:'boss',r:3,l:'二樓：芭芭拉（撿巨靈之幣）'},{k:'out',r:4,l:'哈拉妮關口'}]},
+{id:'halani',st:'gates',a:'哈拉妮關口',m:'flow',s:['c5','c6','c7','c8'],
+q:[['c5','點傳送點'],['c6','召喚阿薩拉，她去拉門的時候幫她擋怪。一共三道門'],['c7','第三道門後打崛起之王．賈嫚拉'],['c8','追到沙塵暴前就過不去了']],
+e:[{k:'in',r:0,l:'傳送點'},{k:'npc',r:1,l:'召喚阿薩拉'},{k:'quest',r:1,l:'三道門（她拉門你擋怪）'},{k:'boss',r:2,l:'第三道門後：賈嫚拉'},{k:'warn',r:3,l:'沙塵暴前停下，回車隊'}]},
+{id:'keth',st:'keth',a:'凱斯城',m:'pos',s:['d1','d2','d3','d4'],
+q:[['d1','沙漠地圖選凱斯城，點傳送點'],['d2','看到蛇人就殺，會隨機掉卡巴拉部落聖物。這張或下一張圖掉都可以'],['d3','在地圖角落的沙坑打蟒蛇女王．卡巴拉'],['d5','進失落之城']],
+e:[{k:'zone',d:[[72,62],[98,98]],r:2,l:'角落的沙坑'},{k:'boss',x:86,y:84,r:2,l:'卡巴拉',u:1,lp:'l'},
+{k:'in',r:0,l:'入口（傳送點）'},{k:'out',r:3,l:'失落之城'},{k:'note',r:1,l:'蛇人看到就殺（卡巴拉部落聖物，這張或下一張圖掉都可以）。哪個角落不固定。'}]},
+{id:'lostcity',st:'keth',a:'失落之城 → 掩埋神殿',m:'flow',s:['d5','d6','d7','d8','d9'],
+q:[['d5','進失落之城，點傳送點'],['d5','找黃金墓穴，開石棺拿 7 級精魂寶石'],['d6','進掩埋神殿，點傳送點'],['d7','路上有三個元素祭壇的房間，選一個'],['d8','打遺忘之子．阿薩里恩'],['d9','跟後面的水之女神對話']],
+e:[{k:'in',r:0,l:'失落之城'},{k:'chest',r:1,l:'黃金墓穴（精魂寶石）'},{k:'out',r:2,l:'掩埋神殿'},{k:'quest',r:3,l:'路上：三個元素房選一個'},{k:'boss',r:4,l:'阿薩里恩'},{k:'npc',r:5,l:'後面：水之女神'}]},
+{id:'badlands',st:'bone',a:'乳齒象惡地',m:'pos',s:['e1','e2','e3'],
+q:[['e3','靠近地圖中間有無光通道的入口'],['e2','找到巨大的骨頭神壇，開稀有寶箱'],['e4','進骨坑'],['e1','沙漠地圖選乳齒象惡地，點傳送點']],
+e:[{k:'zone',d:[[30,25],[70,75]],r:0,l:'地圖中間'},{k:'cave',x:50,y:52,r:0,l:'無光通道入口'},
+{k:'in',r:3,l:'入口（傳送點）'},{k:'chest',r:1,l:'骨頭神壇的寶箱'},{k:'out',r:2,l:'骨坑'}]},
+{id:'bonepits',st:'bone',a:'骨坑',m:'flow',s:['e4','e5','e6'],
+q:[['e4','進骨坑，點傳送點'],['e4','看到鬣狗人就殺，會隨機掉太陽部落聖物'],['e5','進黑肋坑，打伊克塔和他的坐騎埃克巴勃'],['e6','撿乳齒象象牙']],
+e:[{k:'in',r:0,l:'入口（傳送點）'},{k:'item',r:1,l:'殺鬣狗人：太陽部落聖物'},{k:'boss',r:2,l:'黑肋坑：伊克塔＋埃克巴勃'},{k:'item',r:3,l:'撿乳齒象象牙'}]},
+{id:'valley',st:'titan',a:'泰坦之谷',m:'pos',s:['f1','f2','f3','f4'],
+q:[['f2','傳送點旁邊的泰坦雕像有遺跡祭壇'],['f4','地圖分成三條路，每條盡頭有一尊泰坦和古代封印'],['f4','點完旁邊會出現傳送門，直接回中間'],['f5','進泰坦石窟']],
+e:[{k:'road',d:[[50,54],[12,14]],r:1},{k:'road',d:[[50,54],[88,14]],r:1},{k:'road',d:[[50,54],[50,90]],r:1},
+{k:'wp',x:50,y:54,r:2,l:'中間：傳送點',lp:'l'},{k:'quest',x:58,y:66,r:0,l:'旁邊：泰坦雕像遺跡祭壇',lp:'r'},
+{k:'quest',x:10,y:12,r:1,l:'盡頭：古代封印',lp:'r'},{k:'quest',x:90,y:12,r:1,l:'盡頭：古代封印',lp:'l'},{k:'quest',x:50,y:90,r:1,l:'盡頭：古代封印',lp:'r'},
+{k:'out',r:3,l:'泰坦石窟'},{k:'note',r:2,l:'每個封印點完，旁邊會出現傳送門，直接回中間。三條路往哪邊是排版，不是實際方向。'}]},
+{id:'grotto',st:'titan',a:'泰坦石窟',m:'flow',s:['f5','f6'],
+q:[['f5','進泰坦石窟，點傳送點'],['f5','石化泰坦脖子上插著一把大匕首'],['f6','找到藍色祭壇點下去，打巨像．札爾瑪拉斯'],['f6','撿火焰紅寶石']],
+e:[{k:'in',r:0,l:'入口（傳送點）'},{k:'quest',r:1,l:'石化泰坦脖子上的大匕首'},{k:'boss',r:2,l:'藍色祭壇：札爾瑪拉斯'},{k:'item',r:3,l:'撿火焰紅寶石'}]},
+{id:'sekhemas',st:'ascend',a:'絲克瑪試煉',m:'flow',s:['g1','g2','g3','g4'],
+q:[['g1','沙漠地圖選絲克瑪試煉，放入芭芭拉的巨靈之幣'],['g2','被打會扣榮譽'],['g3','走到最後，打倒守關頭目大地粉碎者．魔籠'],['g4','選你的昇華職業']],
+e:[{k:'trial',r:0,l:'放入巨靈之幣'},{k:'warn',r:1,l:'被打會扣榮譽：寧可慢'},{k:'boss',r:2,l:'最後：魔籠'},{k:'trial',r:3,l:'選昇華職業'}]},
+{id:'deshar',st:'spire',a:'戴斯哈',m:'pos',s:['h2','h3','h4','h5'],
+q:[['h2','再選戴斯哈，點傳送點'],['h3','一進來附近有一具名叫忘卻的屍體'],['h4','檢查每座高塔的底層，靠近地圖後段的那座有一具屍體，點它拿遺書'],['h5','看到兩隻稀有禿鷲就打'],['h6','進悼念之路']],
+e:[{k:'room',d:[[26,62],[38,84]],r:2,l:'塔'},{k:'room',d:[[48,62],[60,84]],r:2,l:'塔'},{k:'room',d:[[70,62],[84,84]],r:2,l:'塔'},
+{k:'in',x:4,y:50,r:0,l:'入口（傳送點）',lp:'t'},{k:'item',x:16,y:24,r:1,l:'附近：「忘卻」的屍體（巧匠石）',lp:'r'},{k:'item',x:77,y:74,r:2,l:'後段那座塔的底層：遺書',lp:'b',u:1},
+{k:'boss',r:3,l:'兩隻稀有禿鷲'},{k:'out',r:4,l:'悼念之路'}],
+p:[[4,50],[94,50]]},
+{id:'mourning',st:'spire',a:'悼念之路 → 戴斯哈尖塔',m:'flow',s:['h6','h7','h8','h9'],
+q:[['h6','進悼念之路，點傳送點'],['h6','有一個被金幣圍住的花瓶'],['h7','進戴斯哈尖塔，點傳送點'],['h8','找到卡洛翰的姐妹雕像點下去，閃電抗性永久 +10%'],['h8','旁邊的雕像會全部活過來'],['h9','打玷汙者托爾．谷爾']],
+e:[{k:'in',r:0,l:'悼念之路'},{k:'chest',r:1,l:'被金幣圍住的花瓶'},{k:'out',r:2,l:'戴斯哈尖塔'},{k:'quest',r:3,l:'卡洛翰的姐妹雕像（閃電抗性 +10%）'},{k:'warn',r:4,l:'旁邊的雕像會活過來'},{k:'boss',r:5,l:'托爾．谷爾'}]},
+{id:'dreadnought',st:'dread',a:'無畏隊',m:'flow',s:['i1','i2','i3','i4'],
+q:[['i1','沙漠地圖選無畏隊，點傳送點'],['i2','怪會成群衝過來，退到窄的地方打'],['i3','進頭目房前補滿藥劑'],['i4','打憎惡者．賈嫚拉']],
+e:[{k:'in',r:0,l:'入口（傳送點）'},{k:'warn',r:1,l:'怪成群衝來：退到窄處打'},{k:'warn',r:2,l:'頭目房前補滿藥劑'},{k:'boss',r:3,l:'憎惡者．賈嫚拉'}]}],
+3:[
+{id:'jungle',st:'jungle',a:'叢林遺跡',m:'pos',s:['b1','b2','b4','b5','machine/c1','water/e1','water/e2'],
+q:[['b1','從營地上方出口進叢林遺跡，點傳送點'],['b5','靠近地圖中間、離傳送點不遠，進劇毒墓穴'],['water/e1','傳送點附近有一座石壇，放入大型靈魂核心'],['water/e2','進旁邊出現的瑪特蘭水道'],['b2','打神威銀拳'],['b4','看到被怪攻擊的營地就救'],['machine/c1','走到感染荒地']],
+e:[{k:'zone',d:[[25,18],[75,82]],r:1,l:'地圖中間'},{k:'wp',x:44,y:50,r:0,l:'傳送點',lp:'l'},{k:'cave',x:62,y:36,r:1,l:'劇毒墓穴',lp:'r'},
+{k:'quest',x:42,y:70,r:2,l:'石壇（第 5 站放大型核心）',lp:'r'},{k:'cave',x:16,y:86,r:3,l:'旁邊：瑪特蘭水道（放核心後）',u:1,lp:'r'},
+{k:'boss',r:4,l:'神威銀拳'},{k:'npc',r:5,l:'被攻擊的營地'},{k:'out',r:6,l:'感染荒地'}]},
+{id:'venom',st:'jungle',a:'劇毒墓穴',m:'flow',s:['b6'],
+q:[['b5','進劇毒墓穴'],['b6','走到最深處，點屍體，拿屍蛇毒液'],['b7','回營地交給瑟維']],
+e:[{k:'in',r:0,l:'入口'},{k:'item',r:1,l:'最深處：屍體（屍蛇毒液）'},{k:'npc',r:2,l:'回營地交給瑟維'}]},
+{id:'barrens',st:'machine',a:'感染荒地 → 龍蜥濕地',m:'flow',s:['c1','c2','c3','c4'],
+q:[['c1','走到感染荒地，點傳送點'],['c1','看到石壇就召喚艾瓦對話'],['c2','救下被攻擊的營地，商人會標出龍蜥濕地'],['c3','找到被破壞的營地開三個寶箱，再看那本日記，會標出混沌神殿的位置'],['c4','打龍蜥．欽路錫安，撿龍蜥最後通牒雕刻'],['c5','頭目房裡就是吉卡尼的機械迷城入口']],
+e:[{k:'in',r:0,l:'感染荒地'},{k:'npc',r:1,l:'石壇：召喚艾瓦'},{k:'npc',r:2,l:'救營地：標出龍蜥濕地'},{k:'chest',r:3,l:'龍蜥濕地：被破壞的營地、日記（標出混沌神殿）'},{k:'boss',r:4,l:'欽路錫安（撿最後通牒雕刻）'},{k:'cave',r:5,l:'同一間頭目房：機械迷城入口'}]},
+{id:'machinarium',st:'machine',a:'吉卡尼的機械迷城',m:'flow',s:['c5','c6','c7','c8','c9','c10'],
+q:[['c5','進去點傳送點，召喚艾瓦'],['c6','找一顆小型靈魂核心，放進石壇開第一道門'],['c6','核心離開這張圖就會消失'],['c7','一顆開黑顎的房間'],['c7','一顆開有三個稀有寶箱的補給室'],['c7','一顆開往聖域的門'],['c8','打遺忘的黑顎'],['c9','撿火焰核心，右鍵使用，火焰抗性永久 +10%'],['tell:1','核心掉落時有聲音，開著拾取音效比較好找（攻略站說法）']],
+e:[{k:'in',r:0,l:'傳送點：召喚艾瓦'},{k:'item',r:1,l:'核心 → 石壇：第一道門'},{k:'item',r:3,l:'核心 → 黑顎的房間'},{k:'boss',r:6,l:'黑顎'},{k:'item',r:7,l:'火焰核心（火抗 +10%）'},{k:'chest',r:4,l:'核心 → 三個寶箱的補給室'},{k:'out',r:5,l:'核心 → 往聖域的門'},
+{k:'note',r:2,l:'核心離開這張圖就會消失，中途不要換圖。三扇門哪扇先開不固定。'},{k:'note',r:8,l:'核心掉落時有聲音（攻略站說法）。'}]},
+{id:'sanctum',st:'sanctum',a:'吉卡尼的聖域',m:'pos',s:['d1','d2','d3','d4','d5','d6'],
+q:[['d1','往前找到地上的大符號，召喚艾瓦對話'],['d2','兩顆中型靈魂核心，位置每次不同'],['d3','兩台發電機在地圖最遠的兩個角落，各放一顆'],['d4','入口後面的腐化祭壇會讓裝備不能再改'],['d5','回到艾瓦旁邊，點大型靈魂核心，頭目就會出來'],['d6','打核心守衛．茲科亞特']],
+e:[{k:'in',x:50,y:66,r:0,l:'入口',lp:'l'},{k:'warn',x:50,y:84,r:3,l:'入口後面：腐化祭壇',lp:'r'},
+{k:'npc',x:50,y:40,r:0,l:'往前：大符號（艾瓦）',lp:'t'},
+{k:'quest',x:6,y:6,r:2,l:'最遠的角落：發電機',lp:'r'},{k:'quest',x:94,y:6,r:2,l:'發電機',lp:'l'},
+{k:'item',r:1,l:'中型靈魂核心 ×2（位置每次不同）'},{k:'note',r:[4,5],l:'兩台發電機都放好核心後，回艾瓦旁點大型靈魂核心，叫出茲科亞特。'},{k:'note',r:3,l:'腐化祭壇會讓裝備不能再改，別拿身上的裝備試。'}],
+p:[[50,63],[50,46]]},
+{id:'waterways',st:'water',a:'瑪特蘭水道',m:'flow',s:['e2','e3','e4','e5','e6'],
+q:[['e2','進旁邊出現的瑪特蘭水道，點傳送點'],['e3','一路踩壓力板，水會退掉、路就通了。每塊都踩'],['e4','掛著頭骨的小屋可以進去打'],['e5','看到柱子前有一具被刺穿的屍體'],['e6','走到最後，拉下大拉桿'],['e7','進阿札克泥沼']],
+e:[{k:'in',r:0,l:'入口（傳送點）'},{k:'quest',r:1,l:'壓力板每塊都踩（水退才通）'},{k:'chest',r:2,l:'頭骨小屋（大瓶生命藥劑）'},{k:'item',r:3,l:'柱子前的屍體 + 召喚瑟維'},{k:'quest',r:4,l:'最後：大拉桿'},{k:'out',r:5,l:'阿札克泥沼'}]},
+{id:'bog',st:'water',a:'阿札克泥沼',m:'flow',s:['e7','e8','e9','e10'],
+q:[['e7','進阿札克泥沼，點傳送點，召喚瑟維對話'],['e8','找到五個小雕像圍著的儀式場，五個都點亮'],['e9','打沼澤女巫．尹娜杜克'],['e10','撿傑洛特顱骨，右鍵使用，精魂永久 +30']],
+e:[{k:'in',r:0,l:'傳送點：召喚瑟維'},{k:'quest',r:1,l:'五個小雕像的儀式場：都點亮'},{k:'boss',r:2,l:'尹娜杜克'},{k:'item',r:3,l:'傑洛特顱骨（精魂 +30）'}]},
+{id:'chaos',st:'chaos',a:'混沌試煉',m:'flow',s:['f1','f2','f3','f4'],
+q:[['f1','傳送到龍蜥濕地，走到混沌神殿，點傳送點'],['f2','把龍蜥最後通牒雕刻放上祭壇開始。一共四回合'],['f3','每回合會要你加一個負面效果，三選一'],['f4','完成後把 2 點昇華點數點掉']],
+e:[{k:'wp',r:0,l:'龍蜥濕地 → 混沌神殿'},{k:'trial',r:1,l:'放上最後通牒雕刻：四回合'},{k:'warn',r:2,l:'每回合選一個負面效果'},{k:'trial',r:3,l:'昇華點數 +2'}]},
+{id:'drowned',st:'drown',a:'淹沒之城 → 熔岩寶庫',m:'flow',s:['g1','g2','g3','g4','g6'],
+q:[['g1','走營地樓下找艾瓦對話，進淹沒之城'],['g2','會移動的藍綠色光球會讓你看不見'],['g3','進熔岩寶庫，點傳送點'],['g3','拉拉桿倒出熔金開路'],['g3','走到底拉水閘拉桿，搭升降機下去'],['g4','打冶煉師範．梅克圖'],['g6','找到污垢頂峰進去']],
+e:[{k:'in',r:0,l:'營地樓下 → 淹沒之城'},{k:'warn',r:1,l:'藍綠色光球：馬上走開'},{k:'cave',r:2,l:'熔岩寶庫'},{k:'quest',r:3,l:'拉桿倒熔金開路'},{k:'quest',r:4,l:'走到底：水閘拉桿 → 升降機'},{k:'boss',r:5,l:'梅克圖'},{k:'out',r:6,l:'回淹沒之城：污垢頂峰'}]},
+{id:'apex',st:'drown',a:'污垢頂峰',m:'flow',s:['g6','g7','g8'],
+q:[['g6','找到污垢頂峰進去，點傳送點'],['g7','路上撿紅、綠、藍三種蘑菇，丟進大鍋'],['g8','打污垢女王，撿神殿大門神像'],['g9','回營地樓下找艾瓦，打開科佩克神殿的門']],
+e:[{k:'in',r:0,l:'入口（傳送點）'},{k:'chest',r:1,l:'三色蘑菇 → 大鍋（順路才做）'},{k:'boss',r:2,l:'污垢女王（神殿大門神像）'},{k:'npc',r:3,l:'營地樓下：艾瓦開科佩克神殿'}]},
+{id:'kopec',st:'kopec',a:'科佩克神殿',m:'pos',s:['h1','h2','h3'],
+q:[['h1','中間有一顆假太陽，照到光會一直扣血，沿著牆的陰影走'],['h2','在角落找樓梯往上，連上兩次'],['h2','第二層的出口在地板裂開的那一側'],['h3','到頂樓打豔陽神聖主教．凱亞祖利']],
+e:[{k:'room',d:[[3,3],[97,97]],r:0},{k:'lava',d:[[30,26],[70,74]],r:0},{k:'warn',x:50,y:50,r:0,l:'中間：假太陽（照到會扣血）'},
+{k:'in',x:10,y:86,r:0,l:'入口',u:1,lp:'r'},{k:'out',x:88,y:14,r:1,l:'角落：樓梯（連上兩次）',u:1,lp:'b'},
+{k:'boss',r:3,l:'頂樓：凱亞祖利'},{k:'note',r:2,l:'第二層：出口在地板裂開的那一側。'},{k:'note',r:0,l:'第一層。虛線 = 沿著牆的陰影走，不要穿過中間。'}],
+p:[[10,82],[7,8],[84,8]]},
+{id:'utzaal',st:'past',a:'奧札爾',m:'pos',s:['i1','i2','i3','i4','i5'],
+q:[['tell:5','出口多半在右邊（攻略站說法，約一成在左邊）'],['i1','進奧札爾，點傳送點'],['i2','找到混沌雕像，拿走上面的門票'],['i3','三間密室裡各有一個黃金雕像'],['i4','大型的瓦爾巨人一定要打，會隨機掉犧牲之心'],['i5','打邪魔毒蛇．納普阿茲'],['i6','進阿戈拉']],
+e:[{k:'zone',d:[[66,4],[98,96]],r:0,l:'右邊'},{k:'out',x:92,y:50,r:[0,6],l:'出口（多半在右邊）→ 阿戈拉',lp:'l'},
+{k:'in',r:1,l:'入口（傳送點）'},{k:'quest',r:2,l:'混沌雕像（門票）'},{k:'chest',r:3,l:'三間密室：黃金雕像'},{k:'boss',r:4,l:'大型瓦爾巨人（犧牲之心）'},{k:'boss',r:5,l:'納普阿茲'},
+{k:'note',r:0,l:'攻略站說法：約一成的版型出口在左邊。'}]},
+{id:'aggorat',st:'past',a:'阿戈拉',m:'flow',s:['i6','i7','i8'],
+q:[['i6','進阿戈拉，點傳送點'],['i6','前半張圖還有三個可以賣錢的雕像'],['i7','找到獻祭講臺：放上犧牲之心，撿起旁邊的獻祭匕首，再點一次刺下去'],['i9','進漆黑密室']],
+e:[{k:'in',r:0,l:'入口（傳送點）'},{k:'chest',r:1,l:'前半：三個雕像（賣錢）'},{k:'quest',r:2,l:'獻祭講臺：放心 → 撿匕首 → 刺下去'},{k:'out',r:3,l:'漆黑密室'}]},
+{id:'chambers',st:'doryani',a:'漆黑密室',m:'flow',s:['j1','j2','j3','j4'],
+q:[['j1','靠近水面時橋會自己升起來，往前走就好'],['j2','走到試煉巨坑外面，補滿藥劑。走進去就開打'],['j3','打皇家奇術師．多里亞尼'],['j4','接著打多里亞尼的凱旋']],
+e:[{k:'quest',r:0,l:'水面：橋自己升起'},{k:'warn',r:1,l:'試煉巨坑外補滿藥劑（進去就開打）'},{k:'boss',r:2,l:'多里亞尼'},{k:'boss',r:3,l:'多里亞尼的凱旋'}]}],
+4:[
+{id:'kedge',st:'kedge',a:'凱吉灣',m:'pos',s:['b1','b2','b3','b4'],
+q:[['b1','找瑪寇魯開船到凱吉灣，點傳送點'],['b2','沿海岸線一直往前，這張圖是直線，沒有岔路'],['b2','途中找走私者的藏身處，開亡者之箱'],['b3','經過擱淺的破船時開稀有寶箱'],['b4','外側小半島的小競技場潮汐礁島跳過'],['b4','走到底進旅程之末']],
+e:[{k:'coast',d:[[2,30],[98,30]],r:1,l:'海岸線',lp:'t'},{k:'island',d:[[66,2],[88,22]],r:4,l:'外側半島：潮汐礁島（跳過）',o:1},
+{k:'in',x:4,y:58,r:0,l:'上岸（傳送點）',lp:'t'},{k:'chest',x:30,y:58,r:2,l:'途中：走私者的藏身處',u:1},{k:'chest',x:58,y:58,r:3,l:'擱淺的破船：寶箱',u:1,lp:'t'},{k:'out',x:96,y:58,r:5,l:'走到底：旅程之末'}],
+p:[[4,58],[93,58]]},
+{id:'journey',st:'kedge',a:'旅程之末',m:'pos',s:['b5','b6','b7','b9','b10'],
+q:[['b4','走到底進旅程之末，點傳送點'],['b5','往前找到被圖騰困住的芙雷雅．哈特林'],['b6','繼續沿著海岸和船骸走'],['b6','中段有一艘船，船上放著稀有寶箱，不要開'],['b7','走到大船甲板上的「船長之椅」，打哈特林統帥'],['b9','回旅程之末的芙雷雅身邊，把她周圍的五根卡魯伊圖騰逐一點掉'],['b10','打倒恐懼造物．歐姆弗畢亞']],
+e:[{k:'coast',d:[[2,24],[98,24]],r:2,l:'海岸和船骸',lp:'t'},{k:'in',x:4,y:62,r:0,l:'傳送點',lp:'t'},{k:'npc',x:24,y:62,r:1,l:'芙雷雅（圖騰困住）'},
+{k:'warn',x:52,y:44,r:3,l:'中段的船：寶箱不要開（會爆炸）',lp:'b'},{k:'boss',x:88,y:62,r:4,l:'大船甲板：哈特林',lp:'b'},
+{k:'note',r:5,l:'打完回芙雷雅身邊，點掉五根圖騰。'},{k:'note',r:6,l:'接著打恐懼造物．歐姆弗畢亞。'}],
+p:[[4,62],[85,62]]},
+{id:'whakapanu',st:'whaka',a:'瓦卡帕努島',m:'pos',s:['c1','c2','c3','c4','c5'],
+q:[['c1','開船到瓦卡帕努島，點傳送點'],['c1','重點都在地圖外緣，所以沿著海岸繞一圈'],['c2','找到石化的海盜'],['c3','找海岸邊滿是貝殼和骨頭的蟹殼洞穴'],['c4','找一圈尖牙狀石頭圍起來的鯊坑，打大白鯊，撿鯊魚鰭'],['tell:1','鯊坑在海岸邊'],['c5','進吟謠洞窟']],
+e:[{k:'island',d:[[3,3],[97,97]],r:1},{k:'in',x:50,y:90,r:0,l:'上岸（傳送點）',u:1,lp:'t'},
+{k:'boss',x:12,y:40,r:[4,5],l:'海岸邊：鯊坑（大白鯊、鯊魚鰭）',u:1,lp:'b'},{k:'cave',x:88,y:62,r:3,l:'海岸邊：蟹殼洞穴',u:1,lp:'t'},
+{k:'npc',r:2,l:'石化的海盜（地圖碎片）'},{k:'out',r:6,l:'吟謠洞窟入口'},{k:'note',r:1,l:'虛線 = 沿著海岸繞一圈。'}],
+p:[[46,88],[18,78],[9,50],[20,18],[50,10],[80,18],[91,50],[82,78],[56,88]]},
+{id:'singing',st:'whaka',a:'吟謠洞窟',m:'pos',s:['c5','c6','c7','c8'],
+q:[['c5','進吟謠洞窟，點傳送點'],['c5','頭目在正中央，但入口在起點的對面，所以沿外圈走過去'],['c6','大蚌殼就點，打完伏擊撿嗡鳴珍珠'],['c7','檢查點旁有一個卵洞'],['c8','打死亡之謠．黛莫拉'],['c8','打完點武器部件，召喚黑衣幽魂取走']],
+e:[{k:'room',d:[[34,34],[66,72]],r:1,l:'正中央'},{k:'boss',x:50,y:56,r:[1,4],l:'黛莫拉'},{k:'quest',x:50,y:30,r:1,l:'頭目房入口（起點的對面）',lp:'t'},
+{k:'in',x:50,y:88,r:0,l:'起點（傳送點）',lp:'r'},
+{k:'chest',r:2,l:'大蚌殼（嗡鳴珍珠）'},{k:'cave',r:3,l:'檢查點旁的卵洞'},{k:'note',r:5,l:'打完點武器部件，召喚黑衣幽魂取走。'}],
+p:[[46,86],[14,78],[6,44],[20,14],[44,8],[50,26]]},
+{id:'kin',st:'kin',a:'金氏島',m:'pos',s:['d1','d2','d3','d4','d5'],
+q:[['d1','地圖中間有一塊很大的硫磺岩，先點它'],['d1','效果快沒了就回來再點'],['d2','到海岸邊的破船旁，搜被剝皮的水手'],['d3','找獸欄，打被關著的稀有巨獸'],['d4','到厄命礦坑（舊礦場），開化石寶箱'],['d5','到木架圍起來的「原始競技場」，打眼盲巨獸'],['d6','進火山迷窟']],
+e:[{k:'island',d:[[3,3],[97,97]],r:2},{k:'quest',x:50,y:50,r:0,l:'中間：硫磺岩（先點）'},{k:'item',x:84,y:22,r:2,l:'海岸邊破船：剝皮的水手',u:1,lp:'l'},
+{k:'boss',r:3,l:'獸欄：稀有巨獸'},{k:'chest',r:4,l:'厄命礦坑：化石寶箱'},{k:'boss',r:5,l:'原始競技場：眼盲巨獸'},{k:'out',r:6,l:'火山迷窟'},
+{k:'note',r:1,l:'硫磺岩的效果快沒了就回中間再點。'}]},
+{id:'volcanic',st:'kin',a:'火山迷窟',m:'pos',s:['d6','d7','d8','d9'],
+q:[['d6','進火山迷窟，點傳送點'],['d6','找岩漿湖中間的火山之巢，裡面有兩隻稀有魔像'],['d7','最後殺誰，決定掉哪種戒指'],['d8','走到洞窟最深處的王座廳，打金氏領主．克魯托克'],['d9','點頭目房旁的籠子，放出馬提奇']],
+e:[{k:'lava',d:[[28,6],[62,46]],r:1,l:'岩漿湖',u:1},{k:'boss',x:45,y:28,r:1,l:'湖中間：火山之巢（魔像 ×2）',lp:'b'},
+{k:'in',x:4,y:72,r:0,l:'傳送點',lp:'t'},{k:'boss',x:88,y:72,r:3,l:'最深處：王座廳 克魯托克',lp:'t'},{k:'npc',x:90,y:94,r:4,l:'頭目房旁：籠子（馬提奇）',lp:'l'},
+{k:'note',r:2,l:'兩隻魔像最後殺誰，決定掉哪種戒指。'}],
+p:[[4,72],[85,72]]},
+{id:'shrike',st:'shrike',a:'伯勞鳥之島',m:'pos',s:['e1','e2','e3','e4','e5'],
+q:[['e1','開船到伯勞鳥之島，點傳送點'],['e1','整張圖幾乎是一直線，沿懸崖往前走'],['e2','路邊有一具被樹枝刺穿的卡魯伊屍體'],['e3','找屍骸巢穴，點上面的屍體拿襤褸的地圖碎片'],['e4','走到底的巨大鳥巢，打天之禍殃'],['e5','點武器部件，召喚黑衣幽魂取走']],
+e:[{k:'cliff',d:[[2,32],[98,32]],r:1,l:'懸崖',lp:'t'},{k:'in',x:4,y:62,r:0,l:'傳送點',lp:'t'},{k:'item',x:34,y:62,r:2,l:'路邊：被刺穿的屍體',u:1},{k:'boss',x:90,y:62,r:4,l:'走到底：巨大鳥巢（天之禍殃）',lp:'t'},
+{k:'item',r:3,l:'屍骸巢穴（地圖碎片）'},{k:'note',r:5,l:'打完點武器部件，召喚黑衣幽魂取走。'}],
+p:[[4,62],[87,62]]},
+{id:'prison',st:'prison',a:'廢棄監獄',m:'flow',s:['f1','f2','f3','f4','f5'],
+q:[['f1','開船到廢棄監獄，點傳送點'],['f1','這裡像迷宮，門鎖著就找附近的拉桿'],['f2','看到刺脊死靈法師就殺，他們會掉教堂鑰匙'],['f3','用鑰匙開教堂門，先殺裡面的稀有死靈法師，再點正義女神雕像'],['f5','被遺忘的囚籠的拉桿不要拉'],['f6','進單獨禁閉室']],
+e:[{k:'in',r:0,l:'入口（傳送點）'},{k:'quest',r:1,l:'門鎖著：找附近的拉桿'},{k:'boss',r:2,l:'刺脊死靈法師（教堂鑰匙）'},{k:'quest',r:3,l:'教堂：正義女神雕像'},{k:'warn',r:4,l:'被遺忘的囚籠：拉桿不要拉',o:1},{k:'out',r:5,l:'單獨禁閉室'}]},
+{id:'solitary',st:'prison',a:'單獨禁閉室',m:'flow',s:['f6','f8','f9'],
+q:[['f6','進單獨禁閉室，點傳送點'],['f6','這裡每 20 秒淹水 10 秒'],['f6','淹水時站上高台打'],['f8','往深處走，打開三道厚鐵門，打囚犯'],['f9','點武器部件，召喚黑衣幽魂取走']],
+e:[{k:'in',r:0,l:'入口（傳送點）'},{k:'warn',r:[1,2],l:'每 20 秒淹水：站上高台'},{k:'quest',r:3,l:'往深處：三道厚鐵門'},{k:'boss',r:3,l:'囚犯'},{k:'item',r:4,l:'武器部件：召喚黑衣幽魂'}]},
+{id:'eye',st:'eye',a:'悉妮蔻拉之眼',m:'flow',s:['h1','h2','h3','h4'],
+q:[['h1','開船到悉妮蔻拉之眼，點傳送點'],['h1','順著通道走到封住的路口，找馬提奇對話，再看傳承之井'],['h2','依路線完成三場實力考驗：岡姆 → 瑪塔 → 萊基亞塔'],['h3','在瑪塔和萊基亞塔的考驗之間，找一道瀑布，後面藏著寶箱'],['h4','三場打完後先不要進亡者之殿'],['h4','旁邊的沉默之廳有娜瓦莉的玉石遺體，上前致敬，拿最大魔力 +5%'],['h5','進亡者之殿']],
+e:[{k:'in',r:0,l:'傳送點'},{k:'npc',r:1,l:'通道 → 封住的路口：馬提奇'},{k:'trial',r:2,l:'考驗：岡姆'},{k:'trial',r:2,l:'考驗：瑪塔'},{k:'chest',r:3,l:'瀑布後面的寶箱'},{k:'trial',r:2,l:'考驗：萊基亞塔'},
+{k:'quest',r:[4,5],l:'先別進亡者之殿：旁邊的沉默之廳（魔力 +5%）'},{k:'out',r:6,l:'亡者之殿'}]},
+{id:'halls',st:'eye',a:'亡者之殿',m:'pos',s:['h5','h6','h7','h8','h9','h10'],
+q:[['h5','進亡者之殿，點傳送點'],['h5','主路是直線，路上有三間考驗房，一走進去就開始三波怪'],['h6','點同一間房的悉妮蔻拉圖騰'],['h9','走到底打白之亞瑪，撿銀幣'],['h10','繼續往裡走，進傳送門到祖靈的試煉'],['h10','找娜瓦莉對話並交出銀幣']],
+e:[{k:'in',x:4,y:58,r:0,l:'傳送點'},{k:'trial',x:26,y:58,r:1,l:'考驗房'},{k:'trial',x:44,y:58,r:1,l:'考驗房'},{k:'trial',x:62,y:58,r:1,l:'考驗房'},
+{k:'boss',x:82,y:58,r:3,l:'走到底：白之亞瑪（銀幣）',lp:'t'},{k:'out',x:95,y:90,r:4,l:'往裡走：傳送門（祖靈的試煉）',lp:'l'},
+{k:'note',r:2,l:'每間考驗房打完，點同一間房的圖騰選刺青。三間的順序不固定。'},{k:'note',r:5,l:'祖靈的試煉：找娜瓦莉交出銀幣。'}],
+p:[[4,58],[82,58],[93,86]]},
+{id:'arastas',st:'arastas',a:'阿拉塔斯',m:'pos',s:['i1','i2','i3','i4','i5'],
+q:[['i1','開船到阿拉塔斯，點傳送點'],['i1','找傳道士羅蘭迪斯對話，跟著他走進教堂'],['i2','到門口攻擊力場把它打破'],['i3','到城鎮中央敲晨鐘'],['i4','到地圖東側懸崖敲晚鐘'],['i5','走到底的圓形坑，打救贖者之手．托維安'],['i6','進挖掘']],
+e:[{k:'village',d:[[14,14],[74,86]],r:3,l:'城鎮'},{k:'cliff',d:[[96,6],[96,94]],r:4},{k:'quest',x:44,y:50,r:3,l:'中央：晨鐘'},{k:'quest',x:88,y:50,r:4,l:'東側懸崖：晚鐘',lp:'t'},
+{k:'in',r:0,l:'傳送點'},{k:'npc',r:1,l:'跟羅蘭迪斯進教堂'},{k:'warn',r:2,l:'門口力場：打破'},{k:'boss',r:5,l:'走到底：圓形坑 托維安'},{k:'out',r:6,l:'挖掘'},
+{k:'note',r:4,l:'「東側」照小地圖（上北）擺在右邊。'}]},
+{id:'excavation',st:'arastas',a:'挖掘',m:'flow',s:['i6','i7','i8'],
+q:[['i6','進挖掘，點傳送點'],['i6','走到中央檢查點後繼續往深處'],['i7','走到先行者熔爐，打烏托邦的第一使者．本篤特斯'],['i8','進挖掘場遺址，看黑衣幽魂重鑄武器']],
+e:[{k:'in',r:0,l:'入口（傳送點）'},{k:'wp',r:1,l:'中央檢查點 → 往深處'},{k:'boss',r:2,l:'先行者熔爐：本篤特斯'},{k:'npc',r:3,l:'挖掘場遺址：黑衣幽魂'}]},
+{id:'ngakanu',st:'heart',a:'尼加卡努',m:'pos',s:['j1','j2','j3','j4'],
+q:[['j1','去尼加卡努'],['j2','一開始就會遇到稀有怪瘋狂屠宰者'],['j3','醫藥之環在村子中間，沿外圍走會錯過'],['j3','這張圖有幾種隨機版型，位置不固定'],['j4','沿著地圖最外圍走最順，穿過柵欄和外圍村牆，找到部族之心入口'],['j4','通往地下的「無盡深淵」不用進去']],
+e:[{k:'village',d:[[10,10],[90,90]],r:4,l:'外圍村牆'},{k:'zone',d:[[32,30],[68,70]],r:2,l:'村子中間'},{k:'quest',x:50,y:52,r:2,l:'醫藥之環（可跳過）',o:1},
+{k:'in',x:6,y:90,r:0,l:'上岸',u:1,lp:'b'},{k:'boss',x:22,y:90,r:1,l:'一開始：瘋狂屠宰者',lp:'r'},{k:'out',x:92,y:8,r:4,l:'部族之心入口',u:1,lp:'b'},
+{k:'note',r:3,l:'有幾種隨機版型，醫藥之環和出口的位置不固定。虛線 = 沿最外圍走。'},{k:'note',r:5,l:'無盡深淵（往地下）不用進去。'}],
+p:[[6,86],[4,40],[12,4],[88,4]]},
+{id:'heart',st:'heart',a:'部族之心',m:'flow',s:['j5','j6','j7'],
+q:[['j5','進部族之心，點傳送點'],['j5','穿過叢林，途中的聚會所有好幾個稀有和魔法寶箱'],['j6','用檢查點旁的位置當起點'],['j7','打酋長．塔瓦凱，一共三個階段']],
+e:[{k:'in',r:0,l:'入口（傳送點）'},{k:'chest',r:1,l:'途中聚會所：寶箱'},{k:'wp',r:2,l:'頭目房前：檢查點'},{k:'boss',r:3,l:'塔瓦凱（三階段）'}]}],
+5:[
+{id:'harbour',st:'harbour',a:'奧瑞亞港口',m:'flow',s:['a1','a2','a3','a4'],
+q:[['a1','上岸先點傳送點，跟黑衣幽魂對話'],['a2','往前走到牆邊的絞刑架，救下被吊著的男人'],['a3','港口停著兩艘空船'],['a4','走到底打監守中士．奧迪格'],['a5','進藏匿處']],
+e:[{k:'in',r:0,l:'上岸（傳送點）'},{k:'npc',r:1,l:'牆邊絞刑架：救下男人'},{k:'chest',r:2,l:'兩艘空船：鑰匙 + 箱子（順路）'},{k:'boss',r:3,l:'走到底：奧迪格'},{k:'out',r:4,l:'藏匿處'}]},
+{id:'cisterns',st:'cistern',a:'貧民窟 → 蓄水池',m:'flow',s:['b3','b4','b5','b6','b7'],
+q:[['b3','從上方出口進費歐普羅斯貧民窟'],['b3','這張圖沒有傳送點'],['b4','一路找蓄水池的入口'],['b4','修道院和懸吊庭院都跳過'],['b6','找到水車，把卡住它的蟑螂巢全部打掉'],['b7','繼續走，打害獸領主，然後進守護神廣場，先點傳送點'],['b8','找艾爾維尼領神秘藥罈']],
+e:[{k:'in',r:0,l:'藏匿處上方出口：貧民窟'},{k:'warn',r:1,l:'沒有傳送點：一次走完'},{k:'cave',r:2,l:'蓄水池入口'},{k:'quest',r:4,l:'水車：打掉蟑螂巢'},{k:'boss',r:5,l:'害獸領主'},{k:'out',r:5,l:'守護神廣場（先點傳送點）'},{k:'npc',r:6,l:'回藏匿處：艾爾維尼（神秘藥罈）'},
+{k:'note',r:3,l:'貧民窟的修道院和懸吊庭院都跳過。'}]},
+{id:'plaza',st:'arena',a:'守護神廣場 → 衛士角鬥場',m:'flow',s:['c1','c2','c3','c4','c5'],
+q:[['c1','傳送回守護神廣場'],['c1','主出口通往永恆眾神殿，先不要走'],['c2','在廣場深處召喚瑟卓斯'],['c3','找到衛士角鬥場入口進去'],['c3','噴泉旁的墮道巨像擋路才打'],['c4','走進大競技場，打特拉特斯獨眼巨人．薩克斯'],['c5','撿起他掉的武器維洛妮卡']],
+e:[{k:'wp',r:0,l:'守護神廣場'},{k:'warn',r:1,l:'主出口（永恆眾神殿）先不要走'},{k:'npc',r:2,l:'廣場深處：召喚瑟卓斯'},{k:'cave',r:3,l:'衛士角鬥場入口'},{k:'boss',r:4,l:'噴泉旁：墮道巨像（擋路才打）',o:1},{k:'boss',r:5,l:'大競技場：薩克斯'},{k:'item',r:6,l:'撿武器維洛妮卡'}]},
+{id:'pantheon',st:'crypt',a:'永恆眾神殿 → 凋落陵墓',m:'flow',s:['d1','d2','d3','d4','d5','d6','d7'],
+q:[['d1','走主出口進永恆眾神殿，點傳送點'],['d2','走到深處的善之神殿，召喚瑟卓斯和黑衣幽魂'],['d3','法諾斯和圓形排列的雕像謎題都跳過'],['d4','進神聖陵墓，點傳送點。先找凋落陵墓的入口，不要走往花園的主出口'],['d5','進凋落陵墓，點傳送點，召喚艾爾維尼並對話'],['d6','找到凋落的根源，清掉一波波的怪，打爆凋落之心，再打倒凋落憎惡'],['d7','撿起地上的寶石殼顱骨'],['d8','精魂永久 +40']],
+e:[{k:'in',r:0,l:'永恆眾神殿'},{k:'npc',r:1,l:'深處：善之神殿'},{k:'boss',r:2,l:'法諾斯、雕像謎題：跳過',o:1},{k:'out',r:3,l:'神聖陵墓：找凋落陵墓入口（不走主出口）'},{k:'npc',r:4,l:'凋落陵墓：召喚艾爾維尼'},{k:'boss',r:5,l:'凋落之心 → 凋落憎惡'},{k:'item',r:[6,7],l:'寶石殼顱骨（精魂 +40）'}]},
+{id:'den',st:'den',a:'花園 → 墮落莊園 → 逸樂之窟',m:'flow',s:['e1','e2','e3','e4','e5','e6'],
+q:[['e1','走主出口進塞西莉亞的花園，點傳送點'],['e2','花園直接找墮落莊園的入口。樹籬迷宮、溫室、棋桌都跳過'],['e3','找往地下的逸樂之窟入口'],['e4','走到血肉劇場'],['e5','打墮落邪豬．歐爾曼多'],['e6','撿地上的專精之書']],
+e:[{k:'in',r:0,l:'塞西莉亞的花園'},{k:'out',r:1,l:'直接找墮落莊園入口'},{k:'cave',r:2,l:'莊園：往地下的逸樂之窟'},{k:'quest',r:3,l:'血肉劇場'},{k:'boss',r:4,l:'歐爾曼多'},{k:'item',r:5,l:'撿專精之書'},
+{k:'note',r:1,l:'花園的樹籬迷宮、溫室、棋桌都跳過。'}]},
+{id:'estate',st:'estate',a:'高階聖堂莊園',m:'flow',s:['f1','f2','f3','f4','f5','f6','f7'],
+q:[['f1','走到深處的大門，召喚瑟卓斯和艾爾維尼對話'],['f3','搜各個房間，收集四個半身像'],['f3','一間一間開，別漏小房間'],['f5','到餐廳，把四個半身像放上底座'],['f6','打受折磨的野獸．席洛。打完地板會塌，直接掉進地窖迴廊'],['f7','找九之搖籃的出口'],['f4','如果瑪薩里歐斯的半身像撿不起來，是已知的問題：離開這張圖再進來，就能撿']],
+e:[{k:'npc',r:0,l:'墮落莊園深處的大門'},{k:'item',r:[1,2],l:'各房間：半身像 ×4（別漏小房間）'},{k:'quest',r:3,l:'餐廳：放上底座'},{k:'boss',r:4,l:'席洛 → 地板塌'},{k:'out',r:[4,5],l:'地窖迴廊：找九之搖籃出口'},
+{k:'note',r:6,l:'瑪薩里歐斯的半身像撿不起來：離開這張圖再進來。'}]},
+{id:'cradle',st:'cradle',a:'九之搖籃 → 附身大殿',m:'flow',s:['g1','g3','g4','g5','g6','g7'],
+q:[['g1','進九之搖籃，召喚瑟卓斯，點傳送點'],['g3','找到石棺附近的小孩埃西對話'],['g4','打九之守護者．保利厄斯'],['g5','點古老石棺'],['g6','從頭目房裡的出口進附身大殿'],['g7','打烏托邦祭司長．尼祿，然後走貴族露臺的出口']],
+e:[{k:'in',r:0,l:'傳送點：召喚瑟卓斯'},{k:'npc',r:1,l:'石棺附近：小孩埃西'},{k:'boss',r:2,l:'保利厄斯'},{k:'quest',r:3,l:'古老石棺'},{k:'out',r:4,l:'頭目房裡的出口：附身大殿'},{k:'boss',r:5,l:'尼祿 → 貴族露臺出口'}]},
+{id:'terraces',st:'saviour',a:'貴族露臺 → 救贖者廣場',m:'flow',s:['i1','i2','i3','i4','i5','i7'],
+q:[['i1','進貴族露臺，點傳送點'],['i1','往前找到海門，會觸發一段演說'],['i2','打救世者之槌．馬格努斯'],['i3','上鐘塔拉下拉桿，打開海門'],['i4','進救贖者廣場，點傳送點'],['i5','先過兩個小頭目'],['i7','打救世者．魯默里厄斯，一共兩個階段']],
+e:[{k:'in',r:0,l:'貴族露臺'},{k:'quest',r:1,l:'往前：海門'},{k:'boss',r:2,l:'馬格努斯'},{k:'quest',r:3,l:'上鐘塔拉拉桿：海門打開'},{k:'out',r:4,l:'救贖者廣場'},{k:'boss',r:5,l:'兩個小頭目'},{k:'boss',r:6,l:'魯默里厄斯（兩階段）'}]}],
+6:[
+{id:'expanse',st:'expanse',a:'腐化疆域',m:'pos',s:['a3','a4','doryani/b1','oriana/e1'],
+q:[['a3','進腐化疆域，點傳送點，再跟傳送點旁的黑衣幽魂對話'],['tell:0','三個夢境的入口都在這張圖'],['doryani/b1','在腐化疆域找到入口的肉團，進多里亞尼之夢'],['tavakai/c1','從腐化疆域進塔瓦凱之夢'],['asala/d1','從腐化疆域進阿薩拉之夢'],['oriana/e1','在腐化疆域的傳送點旁跟黑衣幽魂對話，開啟歐莉雅娜之夢'],['tell:1','三個夢的順序不限；歐莉雅娜之夢要三個都做完才會開'],['a4','這張圖的稀有怪血很多，擋路才打']],
+e:[{k:'wp',x:44,y:50,r:0,l:'傳送點',lp:'l'},{k:'npc',x:58,y:50,r:[0,5],l:'旁邊：黑衣幽魂',lp:'r'},
+{k:'cave',r:[1,2],l:'肉團：多里亞尼之夢'},{k:'cave',r:[1,3],l:'塔瓦凱之夢'},{k:'cave',r:[1,4],l:'阿薩拉之夢'},
+{k:'note',r:6,l:'三個夢順序不限；都做完再回傳送點旁找黑衣幽魂開歐莉雅娜之夢。'},{k:'note',r:7,l:'稀有怪血很多，擋路才打。'}]},
+{id:'doryani',st:'doryani',a:'多里亞尼之夢',m:'flow',s:['b1','b2','b3','b4','b5'],
+q:[['b1','進多里亞尼之夢，點傳送點'],['b2','找到黑衣幽魂對話'],['b3','打奇才．多里亞尼'],['b4','打完要點開繭，放出多里亞尼並跟他對話，才算完成'],['b5','回腐化疆域']],
+e:[{k:'in',r:0,l:'入口（傳送點）'},{k:'npc',r:1,l:'黑衣幽魂'},{k:'boss',r:2,l:'奇才．多里亞尼'},{k:'quest',r:3,l:'點開繭（才算完成）'},{k:'out',r:4,l:'回腐化疆域'}]},
+{id:'tavakai',st:'tavakai',a:'塔瓦凱之夢',m:'flow',s:['c1','c2','c3','c4'],
+q:[['c1','從腐化疆域進塔瓦凱之夢，點傳送點'],['c2','找到黑衣幽魂對話，沿著雪地木棧道走到頭目場'],['c2','地圖上標著翠玉傳承的地方是興趣點，順路可以看一下'],['c3','打尼加庫拉馬寇伊．塔瓦凱'],['c4','點開繭，跟塔瓦凱對話，回腐化疆域']],
+e:[{k:'in',r:0,l:'入口（傳送點）'},{k:'npc',r:1,l:'黑衣幽魂'},{k:'quest',r:1,l:'沿雪地木棧道走'},{k:'quest',r:2,l:'翠玉傳承（順路看）',o:1},{k:'boss',r:3,l:'頭目場：塔瓦凱'},{k:'quest',r:4,l:'點開繭 → 回腐化疆域'}]},
+{id:'asala',st:'asala',a:'阿薩拉之夢',m:'flow',s:['d1','d2','d3','d4'],
+q:[['d1','從腐化疆域進阿薩拉之夢，點傳送點'],['d2','這裡的稀有怪很痛，一次拉一隻'],['d2','途中遇到水之女祭司．卡拉迪，可以跟她拿一件物品'],['d3','打無盡之泉絲克瑪．阿薩拉'],['d4','點開繭，跟阿薩拉對話，回腐化疆域']],
+e:[{k:'in',r:0,l:'入口（傳送點）'},{k:'warn',r:1,l:'稀有怪很痛：一次拉一隻'},{k:'npc',r:2,l:'途中：卡拉迪（拿一件物品）'},{k:'boss',r:3,l:'阿薩拉'},{k:'quest',r:4,l:'點開繭 → 回腐化疆域'}]},
+{id:'oriana',st:'oriana',a:'歐莉雅娜之夢',m:'flow',s:['e1','e2','e3','e4','e6'],
+q:[['e1','在腐化疆域的傳送點旁跟黑衣幽魂對話，開啟歐莉雅娜之夢'],['e2','往破碎教堂走，找到歐莉雅娜對話'],['e3','打支離破碎．歐莉雅娜'],['e4','撿地上的專精之書。有人回報要等大約 30 秒才出現'],['e6','從她後方的出口進巨獸領域']],
+e:[{k:'npc',r:0,l:'傳送點旁：黑衣幽魂開夢境'},{k:'quest',r:1,l:'往破碎教堂：歐莉雅娜'},{k:'boss',r:2,l:'歐莉雅娜'},{k:'item',r:3,l:'專精之書（可能要等 30 秒）'},{k:'out',r:4,l:'她後方的出口：巨獸領域'}]},
+{id:'beast',st:'beast',a:'巨獸領域 → 夢魘核心',m:'flow',s:['f1','f2','f3','f4','f5'],
+q:[['f1','進巨獸領域，點傳送點'],['f1','稀有怪血很多，帶精髓的也可以跳過，直接往前'],['f2','看到鬆動的薄膜就打開，進夢魘核心，點傳送點'],['f3','看到保險箱先開再打頭目'],['f4','回城補滿藥劑，檢查三種元素抗性'],['f5','打開最後一道薄膜，打巨獸']],
+e:[{k:'in',r:0,l:'入口（傳送點）'},{k:'warn',r:1,l:'稀有怪跳過，直接往前'},{k:'quest',r:2,l:'鬆動的薄膜 → 夢魘核心'},{k:'chest',r:3,l:'保險箱先開'},{k:'warn',r:4,l:'回城補藥劑、查抗性'},{k:'boss',r:5,l:'最後一道薄膜：巨獸'}]},
+{id:'refuge',st:'end6',a:'高地神塔庇護所',m:'flow',s:['g1','g2','g3','g4','g5'],
+q:[['g1','從第六章傳送到高地神塔庇護所'],['g2','找多里亞尼對話，領第二本專精之書'],['g4','跟多里亞尼拿第一顆換界石'],['g5','放進地圖裝置，開第一張地圖']],
+e:[{k:'wp',r:0,l:'傳送到高地神塔庇護所'},{k:'npc',r:1,l:'多里亞尼：第二本專精之書'},{k:'item',r:2,l:'第一顆換界石'},{k:'quest',r:3,l:'地圖裝置：開第一張地圖'}]}]};
+
+const VER='4',K='poe2-guide-zh-v2',$=i=>document.getElementById(i);
 let D={done:{},act:1,hist:[]};try{const x=JSON.parse(localStorage.getItem(K));if(x&&x.done)D=Object.assign(D,x)}catch(e){}
 if(!A[D.act])D.act=1;const Z='一二三四五六';
-const key=(a,i)=>a+':'+i,steps=a=>A[a].flatMap(x=>x.s.map(s=>({i:s[0],t:s[1],pick:s[2]==='p',perm:s[3],st:x}))),cur=a=>steps(a).find(s=>!D.done[key(a,s.i)]);
+// 速通模式（speedrun.js）：D.sr 開著才藏步驟、換文字、加英文名；關著與原本完全相同
+const HAS_SR=typeof SR==='object',SRX={};if(HAS_SR)for(const k in SR)SRX[k]=new Set(SR[k].skip);
+const sr=()=>HAS_SR&&!!D.sr,hid=(a,x,i)=>sr()&&!!SRX[a]&&(SRX[a].has(x.id)||SRX[a].has(x.id+'/'+i));
+const ENK=HAS_SR?Object.keys(EN).sort((p,q)=>q.length-p.length):[],ENR=ENK.length?new RegExp(ENK.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g'):null;
+const enT=t=>sr()&&ENR?t.replace(ENR,m=>`${m}<span class="en">（${EN[m]}）</span>`):t;
+const nm=h=>sr()?h.replace(/<b>(.*?)<\/b>/g,(m,x)=>EN[x]?`${m}<span class="en">（${EN[x]}）</span>`:m):h;
+const txt=(a,x,s)=>nm(sr()&&SR[a]&&SR[a].alt[x.id+'/'+s[0]]||s[1]);
+const key=(a,i)=>a+':'+i,steps=a=>A[a].flatMap(x=>x.s.filter(s=>!hid(a,x,s[0])).map(s=>({i:s[0],t:txt(a,x,s),pick:s[2]==='p',perm:s[3],st:x}))),cur=a=>steps(a).find(s=>!D.done[key(a,s.i)]);
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}};
 const set=(a,i,on)=>{const k=key(a,i);if(on){D.done[k]=1;D.hist=D.hist.filter(h=>h!==k);D.hist.push(k);if(D.hist.length>200)D.hist.shift()}else{delete D.done[k];D.hist=D.hist.filter(h=>h!==k)}};
-const boss=b=>`<div class="boss"><h3>${b[0]}</h3><p>${b[1]}</p><ul>${b[2].map(t=>`<li>${t}</li>`).join('')}</ul></div>`;
+const bn=n=>sr()?n.split(/([＋：→])/).map(p=>EN[p.trim()]?`${p}<span class="en">（${EN[p.trim()]}）</span>`:p).join(''):n;
+const boss=b=>`<div class="boss"><h3>${bn(b[0])}</h3><p>${b[1]}</p><ul>${b[2].map(t=>`<li>${nm(t)}</li>`).join('')}</ul></div>`;
+const srDraw=a=>{const s=sr()&&SR[a];$('srbox').hidden=!s;if(!s)return;$('srs').textContent=`第${Z[a-1]}章速通　目標 Lv ${s.lv}　目標 ${s.t}`;const L=xs=>'<ul>'+xs.map(t=>`<li>${enT(t)}</li>`).join('')+'</ul>';
+$('srv').innerHTML=`<p>練熟後 ${s.t}，第一次照著跑${s.t1}。章末等級 ${s.lv}。</p><h4>主線必經區域</h4><p>${s.route.map(enT).join(' → ')}</p><h4>找路訣竅</h4>${L(s.tells)}<h4>昇華試煉</h4><p>${enT(s.trial)}</p><h4>可跳過</h4><p>${enT(s.bossSkip)}</p>`+(+a===6?`<h4>開啟輿圖</h4><ol>${SRG.atlas.map(t=>`<li>${enT(t)}</li>`).join('')}</ol>`:'')+`<h4>速通原則</h4>${L(SRG.rules)}<h4>職業與小號裝</h4>${L(SRG.build)}<p class="src">${SRG.src}</p>`};
+// 路線示意圖（diagrams.js / diagram.js）：目前這一步所在區域的圖；這一步不在任何圖裡（例如回城）就用這一站接下來第一張
+const HAS_DG=typeof DG==='object'&&typeof renderDiagram==='function';
+const dgCov=(d,st,i)=>(d.st===st&&d.s.includes(i))||d.s.includes(st+'/'+i);
+const dgFor=(a,c)=>{if(!HAS_DG||!c||!DG[a])return null;const st=c.st,j=st.s.findIndex(s=>s[0]===c.i);for(const s of st.s.slice(Math.max(j,0))){const d=DG[a].find(x=>dgCov(x,st.id,s[0]));if(d)return d}return null};
+// 速通模式：那一步藏起來，或改寫後的文字裡沒有這段依據（例如「走私者的藏身處跳過」）→ 淡化
+const dgDim=(a,d)=>(r,q)=>{if(r.startsWith('tell:'))return false;const [st,i]=r.includes('/')?r.split('/'):[d.st,r];if(i==='m')return false;if(hid(a,{id:st},i))return true;const alt=SR[a]&&SR[a].alt[st+'/'+i];return !!alt&&!alt.replace(/<[^>]+>/g,'').includes(q)};
+const dgHtml=(a,d)=>{let svg='';try{svg=renderDiagram(d,{dim:sr()?dgDim(a,d):undefined})}catch(e){return ''}const src=diagramSource(d);return `<div class="dg">${svg}${src?`<p class="dgsrc">依據：${src.replace(/</g,'&lt;')}</p>`:''}</div>`};
 let openS=null;const M={Ctrl:'Ctrl+',Alt:'Alt+'}[new URLSearchParams(location.search).get('mod')]||'';
 const draw=top=>{const a=D.act,all=steps(a),c=all.find(s=>!D.done[key(a,s.i)]),n=all.filter(s=>D.done[key(a,s.i)]).length;
 $('tabs').innerHTML=Object.keys(A).map(k=>`<button data-a="${k}" aria-pressed="${k==a}">第${Z[k-1]}章</button>`).join('');
-$('pt').textContent=`${n} / ${all.length} 步`;$('ver').textContent='攻略版本 '+VER;$('pb').style.width=n/all.length*100+'%';
+$('pt').textContent=`${sr()?'速通 ':''}${n} / ${all.length} 步`;$('sr').hidden=!HAS_SR;$('sr').setAttribute('aria-pressed',sr());srDraw(a);$('ver').textContent='攻略版本 '+VER;$('pb').style.width=n/all.length*100+'%';
 $('now').className=c&&c.pick?'pick':'';
-$('now').innerHTML=c?`<div class="st">${c.st.h}</div><div class="tx">${c.t}</div><div class="r"><button class="main" id="dn">${c.pick?'選好了':'完成這步'}　<small>${M}F7</small></button><button id="bk"${D.hist.length?'':' disabled'}>上一步　<small>${M}F9</small></button></div>`:`<div class="tx"><b>第${Z[a-1]}章完成。</b></div><div class="r">${A[+a+1]?'<button class="main" id="dn">開始下一章</button>':''}<button id="bk">上一步</button></div>`;
+$('now').innerHTML=c?`<div class="st">${enT(c.st.h)}</div><div class="tx">${c.t}</div><div class="r"><button class="main" id="dn">${c.pick?'選好了':'完成這步'}　<small>${M}F7</small></button><button id="bk"${D.hist.length?'':' disabled'}>上一步　<small>${M}F9</small></button></div>`:`<div class="tx"><b>第${Z[a-1]}章完成。</b></div><div class="r">${A[+a+1]?'<button class="main" id="dn">開始下一章</button>':''}<button id="bk">上一步</button></div>`;
+const dg=dgFor(a,c);$('dgbox').hidden=!dg;if(dg){$('dgs').textContent='　'+dg.a;$('dgv').innerHTML=dgHtml(a,dg);$('dgbox').open=D.dg!==false}else $('dgv').innerHTML='';
 const j=c?all.indexOf(c):-1,nx=c?all.slice(j+1).filter(s=>!D.done[key(a,s.i)]).slice(0,2):[];
 $('nx').innerHTML=nx.length?'接下來：'+nx.map(s=>`<p>${s.t}</p>`).join(''):'';$('nx').hidden=!nx.length;
 $('bosses').innerHTML=c?c.st.b.map(boss).join(''):'';
-$('list').innerHTML=A[a].map(x=>{const d=x.s.filter(s=>D.done[key(a,s[0])]).length;return `<details data-s="${x.id}"${openS===x.id?' open':''}><summary>${x.n}<small>${d===x.s.length?'完成':d+' / '+x.s.length}</small></summary><p class="m">${x.m}</p><ol>${x.s.map(s=>`<li class="${D.done[key(a,s[0])]?'d ':''}${s[2]?'pick ':''}${c&&c.i===s[0]?'cur':''}"><label><input type="checkbox" data-i="${s[0]}"${D.done[key(a,s[0])]?' checked':''}><span>${s[1]}</span></label></li>`).join('')}</ol>${c&&c.st===x?'':x.b.map(boss).join('')}</details>`}).join('');
+$('list').innerHTML=A[a].map(x=>{const v=x.s.filter(s=>!hid(a,x,s[0]));if(!v.length)return '';const d=v.filter(s=>D.done[key(a,s[0])]).length;return `<details data-s="${x.id}"${openS===x.id?' open':''}><summary>${x.n}<small>${d===v.length?'完成':d+' / '+v.length}</small></summary><p class="m">${x.m}</p><ol>${v.map(s=>`<li class="${D.done[key(a,s[0])]?'d ':''}${s[2]?'pick ':''}${c&&c.i===s[0]?'cur':''}"><label><input type="checkbox" data-i="${s[0]}"${D.done[key(a,s[0])]?' checked':''}><span>${txt(a,x,s)}</span></label></li>`).join('')}</ol>${HAS_DG&&DG[a]&&DG[a].some(d=>d.st===x.id)?`<div class="dgs"><h4>路線示意圖</h4>${DG[a].filter(d=>d.st===x.id).map(d=>dgHtml(a,d)).join('')}</div>`:''}${c&&c.st===x?'':x.b.map(boss).join('')}</details>`}).join('');
 $('perm').innerHTML='<h3>這一章的永久獎勵</h3>'+all.filter(s=>s.perm).map(s=>D.done[key(a,s.i)]?`<p><span class="y">已拿</span>　${s.perm}</p>`:`<p><span class="x">未拿</span>　${s.perm}</p>`).join('');
-save();if(top)scrollTo(0,0)};
+const al=Object.keys(A).flatMap(k=>steps(k).filter(s=>s.perm).map(s=>({k,s,d:!!D.done[key(k,s.i)]}))),ws=al.filter(x=>/武器套裝天賦點 \+2/.test(x.s.perm));$('allc').textContent=`${al.filter(x=>x.d).length} / ${al.length}`;$('all').innerHTML=`<p>武器套裝天賦點：已拿 <b>${ws.filter(x=>x.d).length*2}</b> / ${ws.length*2} 點（${ws.length} 個來源，每個 2 點）。</p>`+Object.keys(A).map(k=>`<h4>第${Z[k-1]}章</h4>`+al.filter(x=>x.k===k).map(x=>`<p><span class="${x.d?'y':'x'}">${x.d?'已拿':'未拿'}</span>　${x.s.perm}</p>`).join('')).join('')+'<h4>昇華點數（共 8 點）</h4><p>1–2 點：第二章絲克瑪試煉。</p><p>3–4 點：第三章混沌試煉。</p><p>5–6 點：用 60 級以上的<b>巨靈之幣</b>過絲克瑪試煉，或用 60 級以上的<b>最後通牒雕刻</b>過混沌試煉。</p><p>7–8 點：用 75 級以上的巨靈之幣過絲克瑪試煉，或用 65 級以上的最後通牒雕刻、帶齊<b>怯懦之運、致命之運、勝利之運</b>過混沌試煉，打倒<b>試煉大師</b>。</p>';save();if(top)scrollTo(0,0)};
 const done=()=>{const c=cur(D.act);if(c)set(D.act,c.i,1);else if(A[+D.act+1])D.act=+D.act+1;draw(1)};
 const back=()=>{const k=D.hist.pop();if(!k)return;delete D.done[k];D.act=+k.split(':')[0];draw(1)};
 window.guide={done,back,version:VER};
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a){D.act=+b.dataset.a;openS=null;draw(1)}else if(b.id==='dn')done();else if(b.id==='bk')back();else if(b.id==='rs'){if(b.dataset.sure){for(const k of Object.keys(D.done))if(k.startsWith(D.act+':'))delete D.done[k];D.hist=D.hist.filter(h=>!h.startsWith(D.act+':'));delete b.dataset.sure;b.textContent='清除這一章的打勾';draw(1)}else{b.dataset.sure=1;b.textContent='再按一次確定清除';setTimeout(()=>{delete b.dataset.sure;b.textContent='清除這一章的打勾'},4000)}}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a){D.act=+b.dataset.a;openS=null;draw(1)}else if(b.id==='dn')done();else if(b.id==='bk')back();else if(b.id==='sr'){D.sr=!D.sr;draw()}else if(b.id==='rs'){if(b.dataset.sure){for(const k of Object.keys(D.done))if(k.startsWith(D.act+':'))delete D.done[k];D.hist=D.hist.filter(h=>!h.startsWith(D.act+':'));delete b.dataset.sure;b.textContent='清除這一章的打勾';draw(1)}else{b.dataset.sure=1;b.textContent='再按一次確定清除';setTimeout(()=>{delete b.dataset.sure;b.textContent='清除這一章的打勾'},4000)}}});
 document.addEventListener('change',e=>{const i=e.target.dataset&&e.target.dataset.i;if(i){const y=scrollY;set(D.act,i,e.target.checked);draw();scrollTo(0,y)}});
-document.addEventListener('toggle',e=>{const s=e.target.dataset&&e.target.dataset.s;if(!s)return;if(e.target.open){openS=s;for(const d of document.querySelectorAll('details[open]'))if(d!==e.target)d.open=false}else if(openS===s)openS=null},true);
+document.addEventListener('toggle',e=>{if(e.target.id==='dgbox'){if(!e.target.hidden&&D.dg!==e.target.open){D.dg=e.target.open;save()}return}const s=e.target.dataset&&e.target.dataset.s;if(!s)return;if(e.target.open){openS=s;for(const d of document.querySelectorAll('details[open]:not(#srbox):not(#dgbox)'))if(d!==e.target)d.open=false}else if(openS===s)openS=null},true);
 draw();
 }</script></body></html>
